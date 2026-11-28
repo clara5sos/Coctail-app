@@ -754,71 +754,85 @@ data-smag="Sød">
 </div>
 
 <script>
+
+
+
 const ingrediensMatch = {
 
-
 Vodka:[
-"Absolut Vodka",
-"Smirnoff Vodka",
-"Cuba Pure Vodka"
+    "Absolut Vodka",
+    "Smirnoff Vodka",
+    "Cuba Pure Vodka"
 ],
 
 Gin:[
-"Tanqueray Gin",
- "Ginton Gin",
-"Gordon's London Dry",
-"Gordon's Pink Gin",
-"Hendrick's Gin"
+    "Tanqueray Gin",
+    "Ginton Gin",
+    "Gordon's London Dry",
+    "Gordon's Pink Gin",
+    "Hendrick's Gin",
+    "Finsbury London Dry Gin",
+    "Silent Pool Gin"
 ],
 
 Rom:[
-"Captain Morgan Spiced Gold",
-"Captain Morgan White Rum",
-"Bacardi Carta Blanca"
+    "Captain Morgan Spiced Gold",
+    "Captain Morgan White Rum",
+    "Bacardi Carta Blanca",
+    "Cucullo Platino Hvid Rom",
+    "Cucullo Reserva 12 Rom",
+    "Mount Gay Eclipse Rom",
+    "Ron Matusalem Gran Reserva Solera 15 Rom",
+    "Hvid Rom"
 ],
 
 Tequila:[
-"Tequila",
- "Sierra Tequila"
+    "Tequila",
+    "Sierra Tequila"
 ],
 
 Whisky:[
-"Whisky"
+    "Whisky"
 ],
 
 Aperol:[
-"Aperol",
-"Aper@it"
+    "Aperol",
+    "Aper@it"
 ],
 
 Prosecco:[
-"Prosecco",
-"Cinzano Prosecco"
+    "Prosecco",
+    "Cinzano Prosecco"
 ],
 
 Danskvand:[
-"Danskvand"
+    "Danskvand"
 ],
 
 Sprite:[
-"Sprite"
+    "Sprite"
+],
+
+Cola:[
+    "Cola"
 ],
 
 Ananasjuice:[
-"Ananasjuice"
+    "Ananasjuice"
 ],
 
 Tranebærjuice:[
-"Tranebærjuice"
+    "Tranebærjuice"
 ],
 
 Appelsinjuice:[
-"Appelsinjuice"
+    "Appelsinjuice"
 ],
 
 Grenadine:[
     "Grenadine",
-    "Barmix Sirup Grenadine"
+    "Barmix Sirup Grenadine",
+    "Shake-It Mixer Grenadine"
 ],
 
 Licor43:[
@@ -827,19 +841,48 @@ Licor43:[
 
 SugarCane:[
     "Barmix Sirup Sugar Cane",
-    "Shake-It Mixer Sugar Cane"
+    "Shake-It Mixer Sugar Cane",
+    "Sugar Cane Mixer"
 ],
 
 MangoMixer:[
     "Shake-It Mixer Mango"
 ],
 
-
-Cola:[
-    "Cola"
+Cointreau:[
+    "Cointreau",
+    "Cointreau Triple Sec Likør"
 ],
 
+Limoncello:[
+    "Villa Massa Limoncello Likør"
+],
+
+Amaretto:[
+    "Villa Massa Amaretto"
+],
+
+"Shake-It Mixer Grenadine":[
+    "Shake-It Mixer Grenadine",
+    "Barmix Sirup Grenadine"
+],
+
+"Shake-It Mixer Sugar Cane":[
+    "Shake-It Mixer Sugar Cane",
+    "Barmix Sirup Sugar Cane"
+],
+
+"Sugar Cane Mixer":[
+    "Shake-It Mixer Sugar Cane",
+    "Barmix Sirup Sugar Cane"
+],
+
+"Shake-It Mixer Mango":[
+    "Shake-It Mixer Mango"
+]
+
 };
+
 function tjekCocktailLager(ingredienser){
 
 let mangler = 0;
