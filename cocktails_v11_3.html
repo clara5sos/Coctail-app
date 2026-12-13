@@ -149,6 +149,159 @@ header{
     margin-bottom:20px;
 }
 
+/* ==================================
+   MOBILVENLIG COCKTAILSIDE
+================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    header {
+        padding: 20px 15px;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 25px;
+        line-height: 1.3;
+    }
+
+    /* Navigation */
+
+    .menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .menu a,
+    .menu span {
+        margin: 0;
+        padding: 12px 15px;
+        font-size: 15px;
+    }
+
+    /* Hovedlayout */
+
+    .layout {
+        flex-direction: column;
+        padding: 12px;
+        gap: 15px;
+    }
+
+    /* Filtre */
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .content {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #soegning {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    .filtergruppe {
+        margin-bottom: 20px;
+    }
+
+    .filtergruppe label {
+        padding: 5px 0;
+        font-size: 15px;
+    }
+
+    /* Statusfiltre */
+
+    .statusMenu {
+        padding: 12px;
+    }
+
+    .statusMenu div {
+        padding: 8px 5px;
+        margin: 4px 0;
+    }
+
+    /* Cocktailkort */
+
+    .kort {
+        width: 100%;
+        padding: 18px;
+        margin-bottom: 12px;
+    }
+
+    .kort h3 {
+        font-size: 19px;
+        margin-top: 0;
+    }
+
+    .kort p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    /* Opskriftsside */
+
+    #opskriftSide {
+        padding: 12px;
+    }
+
+    .opskriftKort {
+        padding: 18px;
+        overflow-wrap: anywhere;
+    }
+
+    .opskriftKort h2 {
+        font-size: 23px;
+    }
+
+    .opskriftKort h3 {
+        font-size: 19px;
+    }
+
+    .statusknapper {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .statusknapper button {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 8px;
+        font-size: 14px;
+    }
+
+    .tilbage {
+        min-height: 44px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .statusknapper {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+}
+
 </style>
 </head>
 
