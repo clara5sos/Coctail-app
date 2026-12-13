@@ -3,312 +3,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Claras Cocktail App</title>
 
 <style>
-
-body{
-    font-family: Arial, sans-serif;
-    background:#f6f1ff;
-    max-width:1000px;
-    margin:auto;
-    padding:20px;
+* {
+  box-sizing: border-box;
 }
 
-h1{
-    color:#7c3aed;
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #f5f0ff;
+  color: #30264a;
 }
 
-.menu{
-    background:white;
-    padding:15px;
-    border-radius:12px;
-    margin-bottom:20px;
+header {
+  padding: 35px 20px 15px;
+  text-align: center;
 }
 
-.menu a{
-    text-decoration:none;
-    font-weight:bold;
-    color:#7c3aed;
-    margin-right:20px;
-    font-size:18px;
+h1 {
+  color: #7735ed;
+  font-size: 32px;
+  margin-bottom: 10px;
 }
 
-.menu .aktiv{
-    background:#7c3aed;
-    color:white;
-    padding:8px 12px;
-    border-radius:8px;
+.subtitle {
+  color: #716585;
+  font-size: 16px;
 }
 
-#soegning{
-    width:100%;
-    padding:12px;
-    border-radius:10px;
-    border:1px solid #ccc;
-    margin-bottom:20px;
-    box-sizing:border-box;
+main {
+  max-width: 800px;
+  margin: 25px auto;
+  padding: 15px;
 }
 
-details{
-    background:white;
-    border-radius:12px;
-    margin-bottom:15px;
-    padding:15px;
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
 }
 
-summary{
-    cursor:pointer;
-    font-size:20px;
-    font-weight:bold;
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 35px 20px;
+  text-align: center;
+  text-decoration: none;
+  color: #30264a;
+  box-shadow: 0 5px 18px rgba(80, 40, 130, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.undergruppe{
-    background:#eef6f4;
-    border-radius:10px;
-    padding:12px;
-    margin-top:10px;
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(80, 40, 130, 0.15);
 }
 
-label{
-    display:block;
-    margin:6px 0;
+.card:focus-visible {
+  outline: 3px solid #7735ed;
+  outline-offset: 4px;
 }
 
+.icon {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.card h2 {
+  color: #7735ed;
+  font-size: 23px;
+}
+
+.card p {
+  color: #716585;
+  line-height: 1.5;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 22px;
+  background: #7735ed;
+  color: white;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+@media (max-width: 550px) {
+  .menu {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
-
 </head>
 
 <body>
 
-<h1>🍹 Claras Cocktail App</h1>
-
-<div class="menu">
-<span class="aktiv">📦 Lager</span>
-<a href="cocktails_v10.html">🍹 Cocktails</a>
-</div>
-
-<input
-id="soegning"
-type="text"
-placeholder="Søg i lager..."
->
-
-<details open>
-<summary>Spiritus</summary>
-
-<div class="undergruppe">
-<strong>Gin</strong>
-
-<label><input type="checkbox"> June by G'Vine Peach Gin Liqueur</label>
-<label><input type="checkbox"> Gordon's Pink Gin</label>
-<label><input type="checkbox"> Gordon's London Dry</label>
-<label><input type="checkbox"> Hendrick's Gin</label>
-</div>
-
-<div class="undergruppe">
-<strong>Vodka</strong>
-
-<label><input type="checkbox"> Absolut Vodka</label>
-<label><input type="checkbox"> Smirnoff Vodka</label>
-</div>
-
-<div class="undergruppe">
-<strong>Rom</strong>
-
-<label><input type="checkbox"> Captain Morgan Spiced Gold</label>
-<label><input type="checkbox"> Bacardi Carta Blanca</label>
-</div>
-
-<div class="undergruppe">
-<strong>Tequila</strong>
-
-<label><input type="checkbox"> Tequila</label>
-</div>
-
-<div class="undergruppe">
-<strong>Whisky</strong>
-
-<label><input type="checkbox"> Whisky</label>
-</div>
-
-</details>
-
-<details>
-<summary>Likører</summary>
-
-<div class="undergruppe">
-<strong>Flødelikør</strong>
-
-<label><input type="checkbox"> Baileys Irish Cream</label>
-</div>
-
-<div class="undergruppe">
-<strong>Kaffelikør</strong>
-
-<label><input type="checkbox"> Sheridan's Coffee Liqueur</label>
-<label><input type="checkbox"> Kahlúa</label>
-</div>
-
-<div class="undergruppe">
-<strong>Appelsinlikør</strong>
-
-<label><input type="checkbox"> Triple Sec</label>
-<label><input type="checkbox"> Cointreau</label>
-</div>
-
-<div class="undergruppe">
-<strong>Ferskenlikør</strong>
-
-<label><input type="checkbox"> Peach Schnapps</label>
-</div>
-
-</details>
-
-<details>
-<summary>🍊 Aperitif</summary>
-
-<label><input type="checkbox"> Aperol</label>
-<label><input type="checkbox"> Aper@it</label>
-
-</details>
-
-<details>
-<summary>Vin & Bobler</summary>
-
-<label><input type="checkbox"> Prosecco</label>
-<label><input type="checkbox"> Mousserende vin</label>
-<label><input type="checkbox"> Hvidvin</label>
-<label><input type="checkbox"> Rosévin</label>
-<label><input type="checkbox"> Rødvin</label>
-
-</details>
-
-<details>
-<summary>Mixere</summary>
-
-<label><input type="checkbox"> Cola</label>
-<label><input type="checkbox"> Pepsi Max</label>
-<label><input type="checkbox"> Sprite</label>
-<label><input type="checkbox"> Lemon sodavand</label>
-<label><input type="checkbox"> Tonic</label>
-<label><input type="checkbox"> Ginger Beer</label>
-<label><input type="checkbox"> Ginger Ale</label>
-<label><input type="checkbox"> Danskvand</label>
-
-</details>
-
-<details>
-<summary>Juice</summary>
-
-<label><input type="checkbox"> Appelsinjuice</label>
-<label><input type="checkbox"> Ananasjuice</label>
-<label><input type="checkbox"> Tranebærjuice</label>
-<label><input type="checkbox"> Æblejuice</label>
-<label><input type="checkbox"> Mangojuice</label>
-
-</details>
-
-<details>
-<summary>Barlager</summary>
-
-<label><input type="checkbox"> Grenadine</label>
-<label><input type="checkbox"> Citronsaft</label>
-<label><input type="checkbox"> Limesaft</label>
-<label><input type="checkbox"> Sukkerlage</label>
-<label><input type="checkbox"> Jordbærsirup</label>
-<label><input type="checkbox"> Hindbærsirup</label>
-<label><input type="checkbox"> Mangosirup</label>
-<label><input type="checkbox"> Mynte</label>
-
-</details>
-
-<details>
-<summary>Øl & Cider</summary>
-
-<label><input type="checkbox"> Øl</label>
-<label><input type="checkbox"> Hvedeøl</label>
-<label><input type="checkbox"> Cider</label>
-<label><input type="checkbox"> Alkoholfri øl</label>
-
-</details>
-
-<script>
-
-// GEM CHECKBOXE
-
-const checkboxes = document.querySelectorAll('input[type="checkbox"]');
-
-checkboxes.forEach((checkbox,index)=>{
-
-const key = "checkbox_"+index;
-
-if(localStorage.getItem(key)==="true"){
-checkbox.checked = true;
-}
-
-checkbox.addEventListener("change",function(){
-localStorage.setItem(key,this.checked);
-});
-
-});
-
-// GEM FOLD-UD KATEGORIER
-
-const detailsListe = document.querySelectorAll("details");
-
-detailsListe.forEach((item,index)=>{
-
-const key = "details_"+index;
-
-const gemt = localStorage.getItem(key);
-
-if(gemt==="lukket"){
-item.removeAttribute("open");
-}
-
-if(gemt==="aaben"){
-item.setAttribute("open","open");
-}
-
-item.addEventListener("toggle",()=>{
-
-if(item.open){
-localStorage.setItem(key,"aaben");
-}
-else{
-localStorage.setItem(key,"lukket");
-}
-
-});
-
-});
-
-// SØGNING
-
-document
-.getElementById("soegning")
-.addEventListener("input",function(){
-
-const tekst = this.value.toLowerCase();
-
-document.querySelectorAll("label").forEach(label=>{
-
-const navn = label.textContent.toLowerCase();
-
-if(navn.includes(tekst)){
-label.style.display="block";
-}
-else{
-label.style.display="none";
-}
-
-});
-
-});
-
-</script>
+<header>
+  <h1>🍹 Claras Cocktail App</h1>
+  <p class="subtitle">Velkommen til din personlige cocktailbar!</p>
+</header>
+
+<main>
+  <div class="menu">
+
+    <a class="card" href="cocktails_v11_3.html">
+      <div class="icon">🍹</div>
+      <h2>Cocktails</h2>
+      <p>Udforsk dine cocktails, find opskrifter og se, hvad du kan lave.</p>
+      <span class="button">Se cocktails</span>
+    </a>
+
+    <a class="card" href="Lager_v3.1.html">
+      <div class="icon">📦</div>
+      <h2>Mit lager</h2>
+      <p>Hold styr på din alkohol, mixere og alle dine cocktailingredienser.</p>
+      <span class="button">Åbn lager</span>
+    </a>
+
+  </div>
+</main>
 
 </body>
 </html>
