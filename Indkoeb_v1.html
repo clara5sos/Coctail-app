@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="da">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indkøb | Claras Cocktail App</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f0ff;color:#30264a}header{background:#7c3aed;color:white;padding:24px 16px;text-align:center}h1{margin:0 0 8px;font-size:clamp(24px,5vw,34px)}header p{margin:0;opacity:.95}.nav{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:18px}.nav a{background:white;color:#5b21b6;text-decoration:none;border-radius:11px;padding:12px 15px;font-weight:700;min-height:44px}.nav a[aria-current]{background:#4c1d95;color:white}main{max-width:720px;margin:24px auto;padding:0 16px 36px}.panel{background:white;border-radius:20px;padding:22px;box-shadow:0 5px 22px #4d268114;margin-bottom:18px}h2{font-size:21px;margin:0 0 14px;color:#5b21b6}.hint{color:#625776;font-size:14px;line-height:1.5}.add{display:flex;gap:9px}.add input{flex:1;min-width:0;border:1px solid #c9b9df;border-radius:12px;padding:14px;font-size:16px}button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:11px 15px;font-weight:bold}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a78bfa;outline-offset:3px}.primary{background:#6d28d9;color:white}.secondary{background:#f0e8ff;color:#54219a}.danger{background:#fff0f1;color:#a21d38}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.count{font-size:14px;color:#635774}.items{list-style:none;margin:0;padding:0}.items li{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #eee7f5}.items li:last-child{border-bottom:0}.items input{width:22px;height:22px;accent-color:#6d28d9;flex-shrink:0}.item-name{flex:1;min-width:0;overflow-wrap:anywhere}.bought .item-name{text-decoration:line-through;color:#80758c}.remove{padding:8px 12px;min-height:40px}.empty{text-align:center;color:#716585;padding:24px 5px}.notice{min-height:20px;font-size:14px;color:#5b21b6;margin:8px 0 0}.foot{text-align:center;color:#796b90;font-size:13px}@media(max-width:480px){header{padding:22px 12px}.nav{gap:7px}.nav a{flex:1 1 42%;text-align:center;padding:12px 8px;font-size:14px}.panel{padding:17px}.add{flex-direction:column}.add button{width:100%}.toolbar{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><h1>🛒 Min indkøbsliste</h1><p>Claras Cocktail App</p><nav class="nav" aria-label="Hovednavigation"><a href="index.html">🏠 Forside</a><a href="cocktails_v11_3.html">🍹 Cocktails</a><a href="Lager_v3.1.html">📦 Lager</a><a href="indkoeb_v1.html" aria-current="page">🛒 Indkøb</a></nav></header>
+<main>
+<section class="panel"><h2>Tilføj en vare</h2><form id="addForm" class="add"><input id="itemInput" type="text" maxlength="120" placeholder="Fx Ginger Beer" aria-label="Varens navn" required autocomplete="off"><button class="primary" type="submit">➕ Tilføj</button></form><p class="hint">Varerne gemmes automatisk i denne browser. Cocktailingredienser kobler vi på i næste trin.</p><p id="notice" class="notice" aria-live="polite"></p></section>
+<section class="panel"><div class="toolbar"><div><h2 style="margin-bottom:4px">Din liste</h2><span id="count" class="count" aria-live="polite">0 varer</span></div><button id="clearBtn" class="danger" type="button">🧹 Ryd listen</button></div><ul id="items" class="items"></ul><p id="empty" class="empty">Din indkøbsliste er tom. Tilføj den første vare ovenfor.</p></section>
+<p class="foot">Claras Cocktail App 💜</p>
+</main>
+<script>
+(function(){
+'use strict';
+const KEY='clara_indkoeb_v1';
+const form=document.getElementById('addForm');
+const input=document.getElementById('itemInput');
+const list=document.getElementById('items');
+const empty=document.getElementById('empty');
+const count=document.getElementById('count');
+const notice=document.getElementById('notice');
+const clear=document.getElementById('clearBtn');
+let items=[];
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(saved)){items=saved.filter(x=>x&&typeof x.name==='string'&&typeof x.done==='boolean').slice(0,500).map(x=>({id:String(x.id||''),name:x.name.slice(0,120),done:x.done}));}}catch(e){notice.textContent='Kunne ikke læse den gemte liste.';}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items));}catch(e){notice.textContent='Listen kunne ikke gemmes i browseren.';}}
+function render(){list.replaceChildren();let pending=0;items.forEach(item=>{if(!item.done)pending++;const li=document.createElement('li');if(item.done)li.className='bought';const cb=document.createElement('input');cb.type='checkbox';cb.checked=item.done;cb.setAttribute('aria-label','Markér '+item.name+' som købt');cb.addEventListener('change',()=>{item.done=cb.checked;save();render();});const name=document.createElement('span');name.className='item-name';name.textContent=item.name;const del=document.createElement('button');del.type='button';del.className='secondary remove';del.textContent='🗑️';del.setAttribute('aria-label','Fjern '+item.name);del.addEventListener('click',()=>{items=items.filter(x=>x!==item);save();render();});li.append(cb,name,del);list.appendChild(li);});empty.hidden=items.length>0;count.textContent=items.length+' varer · '+pending+' mangler at blive købt';clear.disabled=items.length===0;clear.style.opacity=items.length===0?'.45':'1';}
+form.addEventListener('submit',e=>{e.preventDefault();const name=input.value.trim().replace(/\s+/g,' ');if(!name){notice.textContent='Skriv navnet på en vare.';return;}if(items.some(x=>x.name.toLocaleLowerCase('da')===name.toLocaleLowerCase('da'))){notice.textContent='Varen findes allerede på listen.';return;}if(items.length>=500){notice.textContent='Listen har nået grænsen på 500 varer.';return;}items.push({id:String(Date.now())+'-'+Math.random().toString(36).slice(2),name,done:false});save();render();input.value='';notice.textContent=name+' er tilføjet.';input.focus();});
+clear.addEventListener('click',()=>{if(items.length&&window.confirm('Vil du fjerne alle varer fra indkøbslisten?')){items=[];save();render();notice.textContent='Listen er ryddet.';}});
+render();
+})();
+</script>
+</body>
+</html>
