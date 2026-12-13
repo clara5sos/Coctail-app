@@ -302,6 +302,37 @@ header{
     }
 }
 
+/* FILTERKNAP PÅ MOBIL */
+
+#mobilFilterKnap {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    #mobilFilterKnap {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        background: #7c3aed;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    #mobilFiltre {
+        display: none;
+    }
+
+    #mobilFiltre.mobilFiltreAaben {
+        display: block;
+    }
+}
+
+
 </style>
 </head>
 
@@ -325,7 +356,16 @@ header{
 
 <div class="layout" id="mainLayout">
 
-<div class="sidebar">
+<button type="button"
+id="mobilFilterKnap"
+aria-controls="mobilFiltre"
+aria-expanded="false"
+onclick="toggleMobilFiltre()">
+🔍 Vis filtre
+</button>
+
+<div class="sidebar" id="mobilFiltre">
+
 
 <input
 id="soegning"
@@ -3343,6 +3383,24 @@ anvendFiltre
 opdaterStatusVisning();
 opdaterTaellere();
 opdaterLagerTaellere();
+
+function toggleMobilFiltre(){
+
+    const filtre =
+    document.getElementById("mobilFiltre");
+
+    const knap =
+    document.getElementById("mobilFilterKnap");
+
+    const aaben =
+    filtre.classList.toggle("mobilFiltreAaben");
+
+    knap.textContent =
+    aaben ? "✖ Skjul filtre" : "🔍 Vis filtre";
+
+    knap.setAttribute("aria-expanded", String(aaben));
+
+}
 
 </script>
 
