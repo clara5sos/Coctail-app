@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+
+<html lang="da">
+<head><meta content="Made with AI" name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Claras Cocktail App V14.1</title>
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4eefc;
+}
+
+header{
+    background:#7c3aed;
+    color:white;
+    padding:20px;
+}
+
+.menu{
+    margin-top:15px;
+}
+
+.menu a,
+.menu span{
+    display:inline-block;
+    padding:10px 14px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+    margin-right:10px;
+}
+
+.menu a{
+    background:white;
+    color:#7c3aed;
+}
+
+.aktiv{
+    background:#5b21b6;
+    color:white;
+}
+
+#opskriftSide{
+    display:none;
+    padding:20px;
+}
+
+.opskriftKort{
+    background:white;
+    border-radius:12px;
+    padding:20px;
+}
+
+.layout{
+    display:flex;
+    gap:20px;
+    padding:20px;
+}
+
+.sidebar{
+    width:300px;
+    background:white;
+    border-radius:12px;
+    padding:15px;
+    height:fit-content;
+}
+
+.content{
+    flex:1;
+}
+
+#soegning{
+    width:100%;
+    padding:12px;
+    box-sizing:border-box;
+    border-radius:10px;
+    border:1px solid #ccc;
+    margin-bottom:20px;
+}
+
+.filtergruppe{
+    margin-bottom:25px;
+}
+
+.filtergruppe strong{
+    display:block;
+    margin-bottom:8px;
+}
+
+.filtergruppe label{
+    display:block;
+    margin:8px 0;
+}
+
+.statusMenu{
+    background:#f4eefc;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.statusMenu div{
+    margin:8px 0;
+    cursor:pointer;
+}
+
+.kort{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:12px;
+    cursor:pointer;
+    border:2px solid transparent;
+}
+
+.kort:hover{
+    background:#ece1ff;
+}
+
+.statusVisning{
+    margin-top:10px;
+    font-size:20px;
+}
+
+.statusknapper{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:15px;
+}
+
+.statusknapper button{
+    padding:10px 14px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#ece1ff;
+}
+
+.tilbage{
+    padding:10px 16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin-bottom:20px;
+}
+
+/* ==================================
+   MOBILVENLIG COCKTAILSIDE
+================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    header {
+        padding: 20px 15px;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 25px;
+        line-height: 1.3;
+    }
+
+    /* Navigation */
+
+    .menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .menu a,
+    .menu span {
+        margin: 0;
+        padding: 12px 15px;
+        font-size: 15px;
+    }
+
+    /* Hovedlayout */
+
+    .layout {
+        flex-direction: column;
+        padding: 12px;
+        gap: 15px;
+    }
+
+    /* Filtre */
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .content {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #soegning {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    .filtergruppe {
+        margin-bottom: 20px;
+    }
+
+    .filtergruppe label {
+        padding: 5px 0;
+        font-size: 15px;
+    }
+
+    /* Statusfiltre */
+
+    .statusMenu {
+        padding: 12px;
+    }
+
+    .statusMenu div {
+        padding: 8px 5px;
+        margin: 4px 0;
+    }
+
+    /* Cocktailkort */
+
+    .kort {
+        width: 100%;
+        padding: 18px;
+        margin-bottom: 12px;
+    }
+
+    .kort h3 {
+        font-size: 19px;
+        margin-top: 0;
+    }
+
+    .kort p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    /* Opskriftsside */
+
+    #opskriftSide {
+        padding: 12px;
+    }
+
+    .opskriftKort {
+        padding: 18px;
+        overflow-wrap: anywhere;
+    }
+
+    .opskriftKort h2 {
+        font-size: 23px;
+    }
+
+    .opskriftKort h3 {
+        font-size: 19px;
+    }
+
+    .statusknapper {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .statusknapper button {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 8px;
+        font-size: 14px;
+    }
+
+    .tilbage {
+        min-height: 44px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .statusknapper {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+}
+
+/* FILTERKNAP PÅ MOBIL */
+
+#mobilFilterKnap {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    #mobilFilterKnap {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        background: #7c3aed;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    #mobilFiltre {
+        display: none;
+    }
+
+    #mobilFiltre.mobilFiltreAaben {
+        display: block;
+    }
+}
+
+
+.indkoebKnap{display:block;width:100%;margin-top:20px;padding:15px;background:#7c3aed;color:white;border:0;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}.indkoebKnap:focus-visible{outline:3px solid #a78bfa;outline-offset:3px}#indkoebBesked{color:#5b21b6;font-weight:bold;margin-top:12px}
+
+.profilvalg{background:#fff;max-width:900px;margin:18px auto 0;padding:16px 20px;border-radius:14px;box-shadow:0 3px 14px #4c1d9514}
+.profilvalg summary{cursor:pointer;color:#5b21b6;font-size:18px;font-weight:bold;padding:5px;min-height:40px}
+.profilvalg summary small{font-size:12px;color:#6a5a82;font-weight:normal}
+.profilvalg-række{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.profilknap{border:2px solid #e4d4fa;border-radius:12px;background:#f3ebff;color:#4c1d95;font:inherit;font-weight:bold;padding:12px 16px;min-height:46px;cursor:pointer}
+.profilknap[aria-pressed="true"]{background:#6d28d9;border-color:#6d28d9;color:white}
+.profilknap:focus-visible,.profilvalg summary:focus-visible{outline:3px solid #a78bfa;outline-offset:2px}
+.profilvalg p{font-size:14px;color:#65577a;margin:12px 0 0}
+@media(max-width:768px){.profilvalg{margin:12px;padding:15px}.profilknap{flex:1 1 125px}}
+
+.anbefPanel{max-width:900px;margin:12px auto 0;background:white;padding:17px 20px;border-radius:14px;box-shadow:0 3px 14px #4c1d9514}
+.anbefPanel>summary{cursor:pointer;color:#5b21b6;font-size:18px;font-weight:bold;padding:7px;min-height:44px}
+.anbefHint{color:#625576;font-size:14px;line-height:1.5}.anbefCheckbox{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:15px}.anbefCheckbox input{width:20px;height:20px;accent-color:#6d28d9}
+.anbefKort{background:#f8f4ff;border:1px solid #e5d9f8;border-radius:12px;padding:15px;margin:11px 0}
+.anbefKort h3{margin:0 0 7px;color:#4c1d95;font-size:18px}.anbefKort p{margin:7px 0;line-height:1.5;font-size:14px}
+.anbefKort button{background:#6d28d9;color:white;border:0;border-radius:10px;padding:11px 15px;min-height:44px;font-weight:bold;cursor:pointer}
+.anbefKort button:focus-visible,.anbefPanel summary:focus-visible{outline:3px solid #a78bfa;outline-offset:2px}
+.anbefBadge{display:inline-block;background:#e9dcff;color:#4c1d95;padding:5px 9px;border-radius:9px;font-weight:bold;font-size:13px}
+@media(max-width:768px){.anbefPanel{margin:12px;padding:14px}.anbefKort{padding:13px}}
+
+/* V12: sidebar profile and dedicated recommendation view */
+.sidebar .profilvalg{max-width:none;margin:0 0 16px;padding:12px;border:1px solid #eee5fa;box-shadow:none;background:#f9f6ff}
+.sidebar .profilvalg summary{font-size:16px}
+.sidebar .profilvalg-række{gap:7px}
+.sidebar .profilknap{padding:10px;min-height:44px;flex:1 1 100%;font-size:15px}
+.anbefMenu{margin:0 0 20px}
+.anbefMenu button{width:100%;min-height:48px;border:0;border-radius:11px;background:#e9dcff;color:#4c1d95;font-size:16px;font-weight:bold;cursor:pointer;padding:12px}
+.anbefMenu button[aria-pressed="true"]{background:#6d28d9;color:#fff}
+.anbefPanel{max-width:none;margin:0;padding:0;background:transparent;box-shadow:none}
+.anbefPanel h2{color:#5b21b6;margin:0 0 12px;font-size:23px}
+.anbefPanel[hidden],#cocktailListeOmraade[hidden]{display:none!important}
+.anbefKort{background:white}
+#skærmKnap{display:inline-block;margin:12px 0;padding:13px 16px;min-height:46px;border:0;border-radius:11px;background:#ece1ff;color:#4c1d95;font-size:16px;font-weight:bold;cursor:pointer}
+#skærmKnap[aria-pressed="true"]{background:#6d28d9;color:white}
+#skærmBesked{font-size:14px;color:#5b21b6;line-height:1.4}
+@media(max-width:768px){.sidebar .profilknap{flex:1 1 90px}.anbefPanel h2{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+<h1>🍹 Claras Cocktail App V14.1</h1>
+<div class="menu">
+<a href="index.html">🏠 Forside</a>
+<a href="Lager_v4_2.html">📦 Lager</a>
+<span class="aktiv">🍹 Cocktails</span>
+<a href="indkoeb_v10_1.html">🛒 Indkøb</a>
+</div>
+</header>
+<div id="opskriftSide">
+<div class="opskriftKort" id="opskriftIndhold"></div>
+</div>
+<div class="layout" id="mainLayout">
+<button aria-controls="mobilFiltre" aria-expanded="false" id="mobilFilterKnap" onclick="toggleMobilFiltre()" type="button">
+🔍 Vis filtre
+</button>
+<div class="sidebar" id="mobilFiltre">
+<details class="profilvalg" id="profilPanel">
+<summary>👥 Profiler: <span id="profilAktivTekst">Clara</span> <small>(tryk for at ændre)</small></summary>
+<div aria-label="Hvem skal drikke cocktails?" class="profilvalg-række" role="group">
+<button class="profilknap" data-profiler="clara" type="button">💜 Clara</button>
+<button class="profilknap" data-profiler="mor" type="button">🌸 Mor</button>
+<button class="profilknap" data-profiler="begge" type="button">👥 Begge</button>
+</div>
+<p id="profilBesked" role="status"></p>
+</details>
+<div class="anbefMenu"><button id="anbefMenuKnap" onclick="visCocktailforslag()" type="button">💚 Cocktailforslag</button></div>
+<input id="soegning" placeholder="Søg cocktail..." type="text"/>
+<div class="statusMenu">
+<strong>📚 Mine cocktails</strong>
+<div onclick="filterStatus('vilProeve')">
+⭐ Vil prøve
+(<span id="countVilProeve">0</span>)
+</div>
+<div onclick="filterStatus('smagt')">
+🍹 Smagt
+(<span id="countSmagt">0</span>)
+</div>
+<div onclick="filterStatus('lavetSelv')">
+✅ Lavet selv
+(<span id="countLavetSelv">0</span>)
+</div>
+<div onclick="filterStatus('favorit')">
+❤️ Favoritter
+(<span id="countFavorit">0</span>)
+</div>
+<div onclick="filterStatus('kanLide')">
+👍 Kan lide (<span id="countKanLide">0</span>)
+</div>
+<div onclick="filterStatus('kanIkkeLide')">
+🚫 Kan ikke lide
+(<span id="countKanIkkeLide">0</span>)
+</div>
+<hr/>
+<div onclick="filterLager(0)">
+✔️ Kan laves nu
+(<span id="countKanLaves">0</span>)
+</div>
+<div onclick="filterLager(1)">
+🟡 Mangler 1
+(<span id="countMangler1">0</span>)
+</div>
+<div onclick="filterLager(2)">
+🟠 Mangler 2
+(<span id="countMangler2">0</span>)
+</div>
+<div onclick="filterLager(3)">
+🔴 Mangler 3+
+(<span id="countMangler3">0</span>)
+</div>
+<div onclick="sorterEfterLager()">
+📦 Sortér efter lagerstatus
+</div>
+<div onclick="visAlleCocktails()">
+🔄 Vis alle
+</div>
+</div>
+<div class="filtergruppe">
+<strong>Type</strong>
+<label>
+<input class="typeFilter" type="checkbox" value="Cocktail"/>
+Cocktail
+</label>
+<label>
+<input class="typeFilter" type="checkbox" value="Mocktail"/>
+Mocktail
+</label>
+</div>
+<div class="filtergruppe">
+<strong>Smag</strong>
+<label><input class="smagFilter" type="checkbox" value="Sød"/> Sød</label>
+<label><input class="smagFilter" type="checkbox" value="Frugtig"/> Frugtig</label>
+<label><input class="smagFilter" type="checkbox" value="Kaffe"/> Kaffe</label>
+<label><input class="smagFilter" type="checkbox" value="Frisk"/> Frisk</label>
+<label><input class="smagFilter" type="checkbox" value="Cremet"/> Cremet</label>
+<label><input class="smagFilter" type="checkbox" value="Syrlig"/> Syrlig</label>
+<label><input class="smagFilter" type="checkbox" value="Bitter"/> Bitter</label>
+<label><input class="smagFilter" type="checkbox" value="Stærk"/> Stærk</label>
+<label><input class="smagFilter" type="checkbox" value="Krydret"/> Krydret</label>
+</div>
+</div>
+<div class="content">
+<section class="anbefPanel" hidden="" id="anbefPanel">
+<h2>💚 Cocktailforslag</h2>
+<div class="anbefIndhold">
+<label class="anbefCheckbox"><input id="anbefKunLager" type="checkbox"/> Vis kun cocktails, der kan laves nu</label>
+<p class="anbefHint" id="anbefStatus" role="status"></p>
+<div id="anbefListe"></div>
+</div>
+</section>
+<div id="cocktailListeOmraade">
+<div id="listeSide">
+</div>
+<div class="kort" data-id="frozenCoconutPinaMargarita" data-smag="Frisk" data-type="Cocktail">
+<h3>🥥 Frozen Coconut Piña Margarita</h3>
+<p>Frisk • Syrlig</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="mexicanMule" data-smag="Krydret" data-type="Cocktail">
+<h3>🌵 Mexican Mule</h3>
+<p>Krydret • Syrlig • Frisk</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="margarita" data-smag="Syrlig" data-type="Cocktail">
+<h3>🍸 Margarita</h3>
+<p>Syrlig • Stærk • Frisk</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="paloma" data-smag="Frisk" data-type="Cocktail">
+<h3>🍊 Paloma</h3>
+<p>Bitter • Frisk</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="rabarberMargarita" data-smag="Frisk" data-type="Cocktail">
+<h3>🌸 Rabarber Margarita</h3>
+<p>Frisk • Stærk</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="sparklingMargarita" data-smag="Frisk" data-type="Cocktail">
+<h3>✨ Sparkling Margarita</h3>
+<p>Frisk • Syrlig</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="moscowMule" data-smag="Frisk" data-type="Cocktail">
+<h3>🍸 Moscow Mule</h3>
+<p>Frisk • Syrlig</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="dirtyShirley" data-smag="Sød" data-type="Cocktail">
+<h3>🍒 Dirty Shirley</h3>
+<p>Sød • Frugtig</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="blueLagoon" data-smag="Sød" data-type="Cocktail">
+<h3>💙 Blue Lagoon</h3>
+<p>Sød</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="ginHass" data-smag="Sød" data-type="Cocktail">
+<h3>🥭 Gin Hass</h3>
+<p>Sød • Frugtig</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="ginMango" data-smag="Frugtig" data-type="Cocktail">
+<h3>🥭 Gin Mango</h3>
+<p>Sød • Frisk • Frugtig</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="theBeesKnees" data-smag="Syrlig" data-type="Cocktail">
+<h3>🍯 The Bee's Knees</h3>
+<p>Sød • Syrlig • Stærk</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="astronaut" data-smag="Sød" data-type="Cocktail">
+<h3>🚀 Astronaut</h3>
+<p>Sød • Frisk</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="ginBasilSmash" data-smag="Frisk" data-type="Cocktail">
+<h3>🌿 Gin Basil Smash</h3>
+<p>Frisk • Bitter • Syrlig</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="ginRhubarbTonic" data-smag="Bitter" data-type="Cocktail">
+<h3>🍓 Gin &amp; Rhubarb Tonic</h3>
+<p>Frisk • Bitter</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="french75" data-smag="Syrlig" data-type="Cocktail">
+<h3>🥂 French 75</h3>
+<p>Syrlig • Bitter</p>
+<div class="statusVisning"></div>
+</div>
+
+<div class="kort" data-id="oasiumSpritz" data-smag="Frugtig" data-type="Cocktail">
+<h3>🌞 Hendrick's Oasium Spritz</h3>
+<p>Sød • Bitter • Frugtig</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="floraAdoraSpritz" data-smag="Frugtig" data-type="Cocktail">
+<h3>🌸 Hendrick's Flora Adora Spritz</h3>
+<p>Sød • Frugtig</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="daiquiri" data-smag="Frisk" data-type="Cocktail">
+<h3>🍋 Daiquiri</h3>
+<p>Syrlig • Frisk</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="pineappleDaiquiri" data-smag="Sød" data-type="Cocktail">
+<h3>🍍 Pineapple Daiquiri</h3>
+<p>Sød</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="strawberryDaiquiri" data-smag="Sød" data-type="Cocktail">
+<h3>🍓 Strawberry Daiquiri</h3>
+<p>Sød • Frugtig</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="orangeDaiquiri" data-smag="Sød" data-type="Cocktail">
+<h3>🍊 Orange Daiquiri</h3>
+<p>Sød • Stærk</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="bellaDonnaDaiquiri" data-smag="Sød" data-type="Cocktail">
+<h3>✨ Bella Donna Daiquiri</h3>
+<p>Sød • Krydret</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="daiquiriTimian" data-smag="Sød" data-type="Cocktail">
+<h3>🌿 Daiquiri Timian</h3>
+<p>Sød • Stærk</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="darkAndStormy" data-smag="Krydret" data-type="Cocktail">
+<h3>⛈️ Dark &amp; Stormy</h3>
+<p>Syrlig • Krydret</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="pineappleDarkAndStormy" data-smag="Sød" data-type="Cocktail">
+<h3>🍍 Pineapple Dark &amp; Stormy</h3>
+<p>Sød</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="passionFruitMojito" data-smag="Sød" data-type="Cocktail">
+<h3>🌴 Passion Fruit Mojito</h3>
+<p>Sød • Frugtig</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="strawberryMojito" data-smag="Sød" data-type="Cocktail">
+<h3>🍓 Strawberry Mojito</h3>
+<p>Sød • Frugtig</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="pinaColada" data-smag="Sød" data-type="Cocktail">
+<h3>🥥 Piña Colada</h3>
+<p>Sød</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="blueHawaiian" data-smag="Sød" data-type="Cocktail">
+<h3>🌊 Blue Hawaiian</h3>
+<p>Sød</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="coconutMartini" data-smag="Sød" data-type="Cocktail">
+<h3>🥥 Coconut Martini</h3>
+<p>Sød • Frisk</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="limoncelloSpritz" data-smag="Frisk, Syrlig" data-type="Cocktail">
+<h3>🍋 Limoncello Spritz</h3>
+<p>Frisk • Syrlig</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="cloudyLemon" data-smag="Sød, Syrlig" data-type="Cocktail">
+<h3>☁️🍋 Cloudy Lemon</h3>
+<p>Sød • Syrlig</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="koebenhavnerstang" data-smag="Sød" data-type="Cocktail">
+<h3>🍍 Københavnerstang</h3>
+<p>Sød</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="balon43" data-smag="Sød, Syrlig" data-type="Cocktail">
+<h3>🍊 Balon 43</h3>
+<p>Sød • Syrlig</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="mangoMimosa" data-smag="Sød" data-type="Cocktail">
+<h3>🥭🥂 Mango Mimosa</h3>
+<p>Sød</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="bellini" data-smag="Sød, Frisk" data-type="Cocktail">
+<h3>🍑🥂 Bellini</h3>
+<p>Sød • Frisk</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="mangoHolidayMocktail" data-smag="Sød" data-type="Cocktail">
+<h3>🥭✨ Mango Holiday Mocktail</h3>
+<p>Sød</p>
+<div class="statusVisning"></div>
+</div>
+<div class="kort" data-id="aperolSpritz" data-smag="Sød, Bitter, Frisk" data-type="Cocktail"><h3>🍊 Aperol Spritz</h3><p>Sød • Bitter • Frisk</p><div class="statusVisning"></div></div>
+<div class="kort" data-id="tequilaSunrise" data-smag="Sød, Frugtig" data-type="Cocktail"><h3>🌅 Tequila Sunrise</h3><p>Sød • Frugtig</p><div class="statusVisning"></div></div>
+<div class="kort" data-id="mojito" data-smag="Frisk, Syrlig" data-type="Cocktail"><h3>🌿 Mojito</h3><p>Frisk • Syrlig</p><div class="statusVisning"></div></div>
+<div class="kort" data-id="ginTonic" data-smag="Frisk, Bitter" data-type="Cocktail"><h3>🍸 Gin &amp; Tonic</h3><p>Frisk • Bitter</p><div class="statusVisning"></div></div>
+</div>
+</div>
+</div>
+
+<script>
+
+
+
+
+const AKTUELLE_LAGERVARER=new Set(["Ginton Gin","Tanqueray Gin","Gordon's Tropical Passionfruit","June by G'Vine Peach Gin","June by G'Vine Pear Gin","Needle Blackforest Gin","Finsbury Blood Orange Gin","Finsbury Wild Strawberry Gin","Snowglobe Gin Liqueur Orange & Gingerbread","Smirnoff Vodka","Stolichnaya Stoli Citros","Cuba Pure Vodka","Captain Morgan Spiced Gold","Captain Morgan White Rum","Sierra Tequila","Licor 43","Cointreau","Cointreau Triple Sec Likør","Villa Massa Amaretto","Villa Massa Limoncello Likør","Baileys","Sheridan's Coffee Layered Liqueur","Aperol","Aper@it","Pure Lakrids","Cinzano Prosecco","Laurent-Perrier Champagne","Laurent-Perrier, La Cuvée Brut Champagne","Diamond Hill Moscato","Sprite","Cola","Lemon Sodavand","Danskvand","Ginger Beer","Ginger Ale","Birdcage Rhubarb Tonic Zero Sugar","Pink Grapefrugt Sodavand","Ananasjuice","Friskpresset Appelsinsaft","Friskpresset Citronsaft","Friskpresset Limesaft","Barmix Sirup Sugar Cane","Barmix Sirup Grenadine","Shake-It Mixer Mango","Shake-It Mixer Lime","Shake-It Mixer Grenadine","Shake-It Mixer Passion Fruit","Shake-It Mixer Pineapple","Shake-It Mixer Strawberry","Shake-It Mixer Sugar Cane","Shake-It Mixer Blue Curacao","Basilikumblade","Mynteblade","Timian","Lime","Jordbær","Passionfrugt","Honningvand","Kokoscreme","Kokosmælk","Coco Lopez","Sukker","Rørsukker","Kanel","Angostura Aromatic Bitter","Fløde","Flødeskum","Cognac","Kahlúa","Hindbærlikør","Kirsebærvin","Tonic","Appelsinjuice","Æblejuice","Grapefrugtjuice","Tranebærjuice","Hyldeblomstsaft","Koncentreret rabarbersaft","Hyldeblomstsirup","Hindbærsirup","Vaniljesirup","Frisk ingefær","Citron","Blodappelsin","Grapefrugt","Granatæble","Æble","Instantkaffe","Kaffe","Mælk","Vaniljesukker","Kanelstænger","Brun farin"]);
+const ingrediensMatch={"Vodka":["Smirnoff Vodka","Cuba Pure Vodka"],"Gin":["Ginton Gin","Tanqueray Gin","Gordon's Tropical Passionfruit","June by G'Vine Peach Gin","June by G'Vine Pear Gin","Needle Blackforest Gin","Finsbury Blood Orange Gin","Finsbury Wild Strawberry Gin","Snowglobe Gin Liqueur Orange & Gingerbread"],"Rom":["Rom","Cucullo Platino Hvid Rom","Captain Morgan White Rum","Bacardi Carta Blanca"],"Tequila":["Tequila","Sierra Tequila"],"Whisky":["Whisky"],"Aperol":["Aperol","Aper@it"],"Prosecco":["Cinzano Prosecco","Laurent-Perrier Champagne","Laurent-Perrier, La Cuvée Brut Champagne"],"Danskvand":["Danskvand"],"Sprite":["Sprite"],"Cola":["Cola"],"Ananasjuice":["Ananasjuice"],"Tranebærjuice":["Tranebærjuice"],"Appelsinjuice":["Appelsinjuice"],"Grenadine":["Grenadine","Shake-It Mixer Grenadine","Barmix Sirup Grenadine"],"Licor43":["Licor 43"],"SugarCane":["Barmix Sirup Sugar Cane","Shake-It Mixer Sugar Cane","Sugar Cane Mixer"],"MangoMixer":["Shake-It Mixer Mango"],"Cointreau":["Cointreau","Cointreau Triple Sec Likør"],"Limoncello":["Villa Massa Limoncello Likør"],"Amaretto":["Villa Massa Amaretto"],"Shake-It Mixer Grenadine":["Shake-It Mixer Grenadine","Barmix Sirup Grenadine"],"Shake-It Mixer Sugar Cane":["Shake-It Mixer Sugar Cane","Barmix Sirup Sugar Cane"],"Sugar Cane Mixer":["Shake-It Mixer Sugar Cane","Barmix Sirup Sugar Cane"],"Shake-It Mixer Mango":["Shake-It Mixer Mango"],"Hvid Rom":["Captain Morgan White Rum"],"Tonic":["Tonic"],"SKYY Vodka":["Smirnoff Vodka","Cuba Pure Vodka"],"Hendrick's Gin":["Hendrick's Gin","Tanqueray Gin","Ginton Gin","Gordon's London Dry","Finsbury London Dry Gin","Silent Pool Gin"],"Finsbury London Dry Gin":["Finsbury London Dry Gin","Tanqueray Gin","Ginton Gin","Gordon's London Dry","Hendrick's Gin","Silent Pool Gin"],"Silent Pool Gin":["Silent Pool Gin","Tanqueray Gin","Ginton Gin","Gordon's London Dry","Hendrick's Gin","Finsbury London Dry Gin"],"Cucullo Platino Hvid Rom":["Hvid Rom","Cucullo Platino Hvid Rom","Captain Morgan White Rum","Bacardi Carta Blanca"],"Cucullo Reserva 12 Rom":["Cucullo Reserva 12 Rom","Captain Morgan Spiced Gold"],"Mount Gay Eclipse Rom":["Mount Gay Eclipse Rom"],"Ron Matusalem Gran Reserva Solera 15 Rom":["Ron Matusalem Gran Reserva Solera 15 Rom"],"Cointreau Triple Sec Likør":["Cointreau Triple Sec Likør","Cointreau"],"Friskpresset Limesaft":["Friskpresset Limesaft"],"Ginger Beer":["Ginger Beer"],"Pink Grapefrugt Sodavand":["Pink Grapefrugt Sodavand"],"Rhubarb Mixer":["Rhubarb Mixer"],"Kokosmælk":["Kokosmælk"],"Frossen Ananas":["Frossen Ananas"],"Shake-It Mixer Lime":["Shake-It Mixer Lime"],"Lemon Sodavand":["Lemon Sodavand"],"Shake-It Mixer Blue Curacao":["Shake-It Mixer Blue Curacao"],"Friskpresset Citronsaft":["Friskpresset Citronsaft"],"Honningvand":["Honningvand"],"Vingummibamser":["Vingummibamser"],"Basilikumblade":["Basilikumblade"],"Birdcage Rhubarb Tonic Zero Sugar":["Birdcage Rhubarb Tonic Zero Sugar"],"Laurent-Perrier Champagne":["Laurent-Perrier Champagne"],"Hendrick's Oasium Gin":["Hendrick's Oasium Gin"],"Shake-It Mixer Passion Fruit":["Shake-It Mixer Passion Fruit"],"Cinzano Prosecco":["Cinzano Prosecco"],"Hendrick's Flora Adora Gin":["Hendrick's Flora Adora Gin"],"Koncentreret Hindbærsaft":["Koncentreret Hindbærsaft"],"Shake-It Mixer Pineapple":["Shake-It Mixer Pineapple"],"Shake-It Mixer Strawberry":["Shake-It Mixer Strawberry"],"Jordbær":["Jordbær"],"Friskpresset Appelsinsaft":["Friskpresset Appelsinsaft"],"Villa Massa Amaretto":["Villa Massa Amaretto"],"Sukker":["Sukker"],"Kanel":["Kanel"],"Timian":["Timian"],"Angostura Aromatic Bitter":["Angostura Aromatic Bitter"],"Lime":["Lime"],"Mynteblade":["Mynteblade"],"Passionfrugt":["Passionfrugt"],"Rørsukker":["Rørsukker"],"Kokoscreme":["Kokoscreme"],"Licor 43":["Licor 43"],"Villa Massa Limoncello Likør":["Villa Massa Limoncello Likør"],"Fløde":["Fløde"],"Flødeskum":["Flødeskum"],"Laurent-Perrier, La Cuvée Brut Champagne":["Laurent-Perrier, La Cuvée Brut Champagne"],"Ferskenpuré":["Ferskenpuré"],"Coco Lopez":["Coco Lopez"],"Kirsebærvin":["Kirsebærvin"],"Cognac":["Cognac"],"Instantkaffe":["Instantkaffe"],"Mælk":["Mælk"],"Kahlúa":["Kahlúa"],"Vaniljesukker":["Vaniljesukker"],"Koncentreret rabarbersaft":["Koncentreret rabarbersaft"],"Frisk ingefær":["Frisk ingefær"],"June Gin":["June by G'Vine Peach Gin","June by G'Vine Pear Gin"],"June Peach":["June by G'Vine Peach Gin"],"June Pear":["June by G'Vine Pear Gin"],"Citronvodka":["Stolichnaya Stoli Citros"],"Rom til cola":["Captain Morgan White Rum","Captain Morgan Spiced Gold"],"Grenadine Mixer":["Barmix Sirup Grenadine","Shake-It Mixer Grenadine"],"Hyldeblomstsaft":["Hyldeblomstsaft"],"Æblejuice":["Æblejuice"],"Hindbærlikør":["Hindbærlikør"],"Grapefrugtjuice":["Grapefrugtjuice"],"Gordon's Tropical Passionfruit":["Gordon's Tropical Passionfruit"],"Vaniljesirup":["Vaniljesirup"],"Needle Blackforest Gin":["Needle Blackforest Gin"],"Hyldeblomstsirup":["Hyldeblomstsirup"],"Captain Morgan Spiced Gold":["Captain Morgan Spiced Gold"],"Blodappelsin":["Blodappelsin"]};
+function tjekCocktailLager(ingredienser){return ingredienser.filter(x=>x!=="Isterninger"&&!harIngrediens(x)).length;}
+function lavLagerListe(ingredienser){return ingredienser.map(x=>'<div>'+(harIngrediens(x)?'✅ ':'❌ ')+x+'</div>').join('');}
+const opskrifter={"englishGarden":{"navn":"English Garden","type":"Cocktail","smag":["Frisk"],"ingredienser":["5 cl gin","3 cl hyldeblomstsaft","8 cl æblejuice","Saft fra 1 lime"],"lagerIngredienser":["Gin","Hyldeblomstsaft","Æblejuice","Friskpresset Limesaft"],"fremgangsmaade":["Ryst med is og si i et glas."]},"frenchMartini":{"navn":"French Martini","type":"Cocktail","smag":["Frisk"],"ingredienser":["4,5 cl vodka","1,5 cl hindbærlikør","1,5 cl ananasjuice"],"lagerIngredienser":["Vodka","Hindbærlikør","Ananasjuice"],"fremgangsmaade":["Ryst med is og si."]},"whiteLady":{"navn":"White Lady","type":"Cocktail","smag":["Frisk"],"ingredienser":["4 cl gin","3 cl Triple Sec","2 cl citronsaft"],"lagerIngredienser":["Gin","Cointreau","Friskpresset Citronsaft"],"fremgangsmaade":["Ryst med is og si."]},"limoncelloGin":{"navn":"Limoncello med gin","type":"Cocktail","smag":["Frisk"],"ingredienser":["5 cl limoncello","4 cl gin","11 cl danskvand","¼ citron"],"lagerIngredienser":["Limoncello","Gin","Danskvand","Friskpresset Citronsaft"],"fremgangsmaade":["Ryst gin og limoncello med is, tilsæt citron og danskvand."]},"summerBreeze":{"navn":"Summer Breeze","type":"Cocktail","smag":["Frisk"],"ingredienser":["4 cl gin","10 cl grapefrugtjuice","10 cl ananasjuice","Friske mynteblade","Lidt danskvand"],"lagerIngredienser":["Gin","Grapefrugtjuice","Ananasjuice","Mynteblade","Danskvand"],"fremgangsmaade":["Stød mynten, tilsæt gin og juice og top med danskvand."]},"lesleyGracie":{"navn":"The Lesley Gracie","type":"Cocktail","smag":["Frisk"],"ingredienser":["5 cl gin","1,5 cl hyldeblomstsaft","Danskvand til at toppe med"],"lagerIngredienser":["Gin","Hyldeblomstsaft","Danskvand"],"fremgangsmaade":["Bland i glas med is."]},"elderflowerSpritz":{"navn":"Gin & Elderflower Spritz","type":"Cocktail","smag":["Frisk"],"ingredienser":["3 cl gin","2 cl hyldeblomstsaft","Mousserende vin til at toppe med"],"lagerIngredienser":["Gin","Hyldeblomstsaft","Prosecco"],"fremgangsmaade":["Bland i glas med is."]},"juneSpritz":{"navn":"June Spritz","type":"Cocktail","smag":["Frisk"],"ingredienser":["4 cl June Peach","4 cl Prosecco","4 cl danskvand"],"lagerIngredienser":["June Peach","Prosecco","Danskvand"],"fremgangsmaade":["Bland i glas med is."]},"juneCollins":{"navn":"June Collins","type":"Cocktail","smag":["Frisk"],"ingredienser":["6 cl June Peach eller June Pear","3 cl citronsaft","1 cl sukkersirup","3-4 cl danskvand"],"lagerIngredienser":["June Gin","Friskpresset Citronsaft","Sugar Cane Mixer","Danskvand"],"fremgangsmaade":["Ryst gin, citron og sirup med is, top med danskvand."]},"skinnyJune":{"navn":"Skinny June","type":"Cocktail","smag":["Frisk"],"ingredienser":["4 cl June Peach eller June Pear","10-15 cl danskvand"],"lagerIngredienser":["June Gin","Danskvand"],"fremgangsmaade":["Bland med is."]},"junePearSpritz":{"navn":"June Pear Spritz","type":"Cocktail","smag":["Frisk"],"ingredienser":["6 cl June Pear","12 cl mousserende vin"],"lagerIngredienser":["June Pear","Prosecco"],"fremgangsmaade":["Bland med is."]},"passionMartini":{"navn":"Tropical Passionfruit Martini","type":"Cocktail","smag":["Frisk"],"ingredienser":["5 cl Gordon’s Tropical Passionfruit","5 cl ananasjuice","1,25 cl limesaft","1,25 cl vaniljesirup"],"lagerIngredienser":["Gordon's Tropical Passionfruit","Ananasjuice","Friskpresset Limesaft","Vaniljesirup"],"fremgangsmaade":["Ryst med is og si."]},"needleFizz":{"navn":"Needle Cucumber Fizz","type":"Cocktail","smag":["Frisk"],"ingredienser":["4 cl Needle Gin","4 cl citronsaft","2 cl hyldeblomstsirup","6 cl tonic"],"lagerIngredienser":["Needle Blackforest Gin","Friskpresset Citronsaft","Hyldeblomstsirup","Tonic"],"fremgangsmaade":["Bland med is og top med tonic."]},"limonnayaBlush":{"navn":"The Limonnaya Blush","type":"Cocktail","smag":["Frisk"],"ingredienser":["6 cl Stoli Citros","1 cl citronsaft","Et par stænk grenadine"],"lagerIngredienser":["Citronvodka","Friskpresset Citronsaft","Grenadine Mixer"],"fremgangsmaade":["Ryst med is og hæld i et lavt glas."]},"romCola":{"navn":"Rom & Cola","type":"Cocktail","smag":["Frisk"],"ingredienser":["5 cl rom","12 cl cola","Isterninger"],"lagerIngredienser":["Rom til cola","Cola"],"fremgangsmaade":["Bland i glas med is."]},"captainPineapple":{"navn":"Captain & Pineapple","type":"Cocktail","smag":["Frisk"],"ingredienser":["4 cl Captain Morgan Spiced Gold","12 cl ananasjuice"],"lagerIngredienser":["Captain Morgan Spiced Gold","Ananasjuice"],"fremgangsmaade":["Bland i glas med is."]},"blodMojito":{"navn":"Blodappelsin Mojito","type":"Cocktail","smag":["Frisk"],"ingredienser":["3 cl hvid rom","Saft fra 1½ blodappelsin","Mynteblade","2 spsk sukkersirup","Danskvand"],"lagerIngredienser":["Hvid Rom","Blodappelsin","Mynteblade","Sugar Cane Mixer","Danskvand"],"fremgangsmaade":["Ryst rom, blodappelsinsaft og sirup med is, hæld over mynte og top med danskvand."]},"aperolTonic":{"navn":"Aperol & Tonic","type":"Cocktail","smag":["Frisk"],"ingredienser":["5 cl Aperol eller Aper@it","10-15 cl tonic"],"lagerIngredienser":["Aperol","Tonic"],"fremgangsmaade":["Bland med is."]},"pinaColada43":{"note":"Skal smagstestes og eventuelt justeres.","navn":"🥥 Piña Colada 43","type":"Cocktail","smag":["Sød","Cremet","Frugtig"],"ingredienser":["5 cl Licor 43","3 cl kokoscreme","8 cl ananasjuice","1 cl cognac","2 cl sødet flødeskum","Et par dråber citronsaft","Isterninger"],"lagerIngredienser":["Licor 43","Kokoscreme","Ananasjuice","Cognac","Flødeskum","Friskpresset Citronsaft"],"fremgangsmaade":["Ryst Licor 43, kokoscreme, ananasjuice, cognac og citronsaft med is.","Hæld i et glas og tilsæt sødet flødeskum."]},"kirsebaerVin":{"navn":"🍒 Kirsebærcocktail","type":"Cocktail","smag":["Sød","Frugtig"],"ingredienser":["4 cl kirsebærvin","3 cl Cointreau","2 tynde skiver frisk ingefær","10 cl mousserende vin","Isterninger"],"lagerIngredienser":["Kirsebærvin","Cointreau","Frisk ingefær","Prosecco"],"fremgangsmaade":["Ryst kirsebærvin, Cointreau og ingefær med is.","Si over i et glas og top med mousserende vin."]},"dalgonaUden":{"navn":"☕ Dalgona Kaffe","type":"Mocktail","smag":["Kaffe","Sød","Cremet"],"ingredienser":["¼ dl instantkaffe","¼ dl kogende vand","¼ dl sukker","2 dl mælk","3 isterninger"],"lagerIngredienser":["Instantkaffe","Sukker","Mælk"],"fremgangsmaade":["Pisk kaffe, vand og sukker luftigt i 2-3 minutter.","Kom mælk og is i et glas og top med kaffeskum."]},"dalgonaMed":{"navn":"☕ Dalgona Kaffe med Kahlúa","type":"Cocktail","smag":["Kaffe","Sød","Cremet"],"ingredienser":["¼ dl instantkaffe","¼ dl kogende vand","¼ dl sukker","2 dl mælk","2,5 cl Kahlúa","3 isterninger"],"lagerIngredienser":["Instantkaffe","Sukker","Mælk","Kahlúa"],"fremgangsmaade":["Pisk kaffe, vand og sukker luftigt.","Hæld mælk, Kahlúa og is i glas og top med kaffeskum."]},"sommerJordbaer":{"navn":"🍓 Sommercocktail med jordbær og rabarber","type":"Cocktail","smag":["Sød","Frugtig"],"ingredienser":["3-4 jordbær","½ dl koncentreret rabarbersaft","½ tsk vaniljesukker","Saft fra ½ lime","5 cl vodka","16,5 cl danskvand","Isterninger"],"lagerIngredienser":["Jordbær","Koncentreret rabarbersaft","Vaniljesukker","Friskpresset Limesaft","Vodka","Danskvand"],"fremgangsmaade":["Mos jordbær i en shaker.","Ryst med rabarbersaft, vaniljesukker, lime, vodka og is.","Hæld i et glas og top med danskvand."]},"sommerJordbaerFri":{"navn":"🍓 Alkoholfri sommercocktail med jordbær og rabarber","type":"Mocktail","smag":["Sød","Frugtig"],"ingredienser":["3-4 jordbær","½ dl koncentreret rabarbersaft","½ tsk vaniljesukker","Saft fra ½ lime","16,5 cl danskvand","Isterninger"],"lagerIngredienser":["Jordbær","Koncentreret rabarbersaft","Vaniljesukker","Friskpresset Limesaft","Danskvand"],"fremgangsmaade":["Mos jordbær i en shaker.","Ryst med rabarbersaft, vaniljesukker, lime og is.","Hæld i et glas og top med danskvand."]},"mexicanMule":{"navn":"🌵 Mexican Mule","type":"Cocktail","smag":["Krydret","Syrlig","Frisk"],"ingredienser":["6 cl Tequila","1 cl Sugar Cane Mixer","1,5 cl Friskpresset Limesaft","9 cl Ginger Beer","Isterninger"],"lagerIngredienser":["Tequila","Sugar Cane Mixer","Friskpresset Limesaft","Ginger Beer"],"fremgangsmaade":["Stil et glas på køl.","Fyld glasset med isterninger.","Tilsæt tequila.","Tilsæt Sugar Cane Mixer.","Tilsæt friskpresset limesaft.","Top med Ginger Beer.","Rør forsigtigt rundt."]},"margarita":{"navn":"🍸 Margarita","type":"Cocktail","smag":["Syrlig","Stærk","Frisk"],"ingredienser":["4 cl Tequila","2 cl Cointreau","1 cl Sugar Cane Mixer","1,5 cl Friskpresset Limesaft","Isterninger"],"lagerIngredienser":["Tequila","Cointreau","Sugar Cane Mixer","Friskpresset Limesaft"],"fremgangsmaade":["Fyld en shaker med isterninger.","Tilsæt tequila.","Tilsæt Cointreau.","Tilsæt Sugar Cane Mixer.","Tilsæt friskpresset limesaft.","Ryst i 10 sekunder.","Si over i et cocktailglas."]},"paloma":{"navn":"🍊 Paloma","type":"Cocktail","smag":["Bitter","Frisk"],"ingredienser":["4 cl Tequila","2 cl Friskpresset Limesaft","12 cl Pink Grapefrugt Sodavand","1 cl Sugar Cane Mixer","Isterninger"],"lagerIngredienser":["Tequila","Friskpresset Limesaft","Pink Grapefrugt Sodavand","Sugar Cane Mixer"],"fremgangsmaade":["Fyld et højt glas med isterninger.","Tilsæt tequila.","Tilsæt limesaft.","Top med pink grapefrugt sodavand.","Tilsæt Sugar Cane Mixer.","Rør forsigtigt rundt."]},"rabarberMargarita":{"navn":"🌸 Rabarber Margarita","type":"Cocktail","smag":["Frisk","Stærk"],"ingredienser":["2 cl Cointreau","4 cl Tequila","2 cl Rhubarb Mixer","2 cl Friskpresset Limesaft","Isterninger"],"lagerIngredienser":["Cointreau","Tequila","Rhubarb Mixer","Friskpresset Limesaft"],"fremgangsmaade":["Fyld en shaker med isterninger.","Tilsæt Cointreau.","Tilsæt tequila.","Tilsæt Rhubarb Mixer.","Tilsæt friskpresset limesaft.","Ryst i 10 sekunder.","Si over i et glas med is."]},"sparklingMargarita":{"navn":"✨ Sparkling Margarita","type":"Cocktail","smag":["Frisk","Syrlig"],"ingredienser":["2 cl Cointreau","4 cl Tequila","1 cl Sugar Cane Mixer","4 cl Prosecco","1,5 cl Friskpresset Limesaft","Isterninger"],"lagerIngredienser":["Cointreau","Tequila","Sugar Cane Mixer","Prosecco","Friskpresset Limesaft"],"fremgangsmaade":["Fyld en shaker med isterninger.","Tilsæt Cointreau.","Tilsæt tequila.","Tilsæt Sugar Cane Mixer.","Tilsæt friskpresset limesaft.","Ryst i 15 sekunder.","Si over i et glas.","Top med prosecco."]},"frozenCoconutPinaMargarita":{"navn":"🥥 Frozen Coconut Piña Margarita","type":"Cocktail","smag":["Frisk","Syrlig"],"ingredienser":["2 cl Cointreau","3 cl Tequila","1 cl Sugar Cane Mixer","3 cl Kokosmælk","1,5 cl Friskpresset Limesaft","100 g Frossen Ananas","Isterninger"],"lagerIngredienser":["Cointreau","Tequila","Sugar Cane Mixer","Kokosmælk","Friskpresset Limesaft","Frossen Ananas"],"fremgangsmaade":["Kom alle ingredienser i en blender.","Blend til en slush ice-lignende konsistens.","Hæld i et afkølet glas."]},"moscowMule":{"navn":"🍸 Moscow Mule","type":"Cocktail","smag":["Frisk","Syrlig"],"ingredienser":["4 cl SKYY Vodka","2 cl Shake-It Mixer Lime","10 cl Ginger Beer","Isterninger"],"lagerIngredienser":["SKYY Vodka","Shake-It Mixer Lime","Ginger Beer"],"fremgangsmaade":["Fyld isterninger i glasset.","Tilsæt SKYY Vodka.","Tilsæt Shake-It Mixer Lime.","Top med Ginger Beer.","Rør forsigtigt rundt."]},"dirtyShirley":{"navn":"🍒 Dirty Shirley","type":"Cocktail","smag":["Sød","Frugtig"],"ingredienser":["3 cl Shake-It Mixer Grenadine","5 cl SKYY Vodka","12 cl Lemon Sodavand","Isterninger"],"lagerIngredienser":["Shake-It Mixer Grenadine","SKYY Vodka","Lemon Sodavand"],"fremgangsmaade":["Fyld isterninger i glasset.","Tilsæt Shake-It Mixer Grenadine.","Tilsæt SKYY Vodka.","Top op med Lemon Sodavand."]},"blueLagoon":{"navn":"💙 Blue Lagoon","type":"Cocktail","smag":["Sød"],"ingredienser":["4 cl SKYY Vodka","3 cl Shake-It Mixer Blue Curacao","7 cl Lemon Sodavand","Isterninger"],"lagerIngredienser":["SKYY Vodka","Shake-It Mixer Blue Curacao","Lemon Sodavand"],"fremgangsmaade":["Fyld isterninger i glasset.","Tilsæt SKYY Vodka.","Tilsæt Shake-It Mixer Blue Curacao.","Top op med Lemon Sodavand.","Rør let rundt."]},"ginHass":{"navn":"🥭 Gin Hass","type":"Cocktail","smag":["Sød","Frugtig"],"ingredienser":["4 cl Hendrick's Gin","2 cl Shake-It Mixer Mango","1 cl Friskpresset Limesaft","10 cl Lemon Sodavand","Isterninger"],"lagerIngredienser":["Hendrick's Gin","Shake-It Mixer Mango","Friskpresset Limesaft","Lemon Sodavand"],"fremgangsmaade":["Fyld glasset med isterninger.","Tilsæt Hendrick's Gin.","Tilsæt lemon sodavand.","Tilsæt friskpresset limesaft.","Top op med Shake-It Mixer Mango."]},"ginMango":{"navn":"🥭 Gin Mango","type":"Cocktail","smag":["Sød","Frisk","Frugtig"],"ingredienser":["4 cl Finsbury London Dry Gin","2 cl Shake-It Mixer Mango","0,5 cl Shake-It Mixer Lime","10 cl Lemon Sodavand","Isterninger"],"lagerIngredienser":["Finsbury London Dry Gin","Shake-It Mixer Mango","Shake-It Mixer Lime","Lemon Sodavand"],"fremgangsmaade":["Fyld glasset med isterninger.","Tilsæt Finsbury London Dry Gin.","Tilsæt Shake-It Mixer Mango.","Tilsæt Shake-It Mixer Lime.","Top op med lemon sodavand.","Rør let rundt."]},"theBeesKnees":{"navn":"🐝 The Bee's Knees","type":"Cocktail","smag":["Sød","Syrlig","Stærk"],"ingredienser":["5 cl Silent Pool Gin","2,5 cl Friskpresset Citronsaft","2 cl Honningvand","Isterninger"],"lagerIngredienser":["Silent Pool Gin","Friskpresset Citronsaft","Honningvand"],"fremgangsmaade":["Fyld isterninger i shakeren.","Tilsæt Silent Pool Gin.","Tilsæt friskpresset citronsaft.","Tilsæt honningvand.","Ryst kraftigt i 10 sekunder.","Si over i et glas."]},"astronaut":{"navn":"🚀 Astronaut","type":"Cocktail","smag":["Sød","Frisk"],"ingredienser":["4 cl Finsbury London Dry Gin","3 cl Shake-It Mixer Grenadine","10 cl Sprite","1 cl Friskpresset Citronsaft","3 stk Vingummibamser","Knust Is"],"lagerIngredienser":["Finsbury London Dry Gin","Shake-It Mixer Grenadine","Sprite","Friskpresset Citronsaft","Vingummibamser"],"fremgangsmaade":["Fyld glasset med knust is.","Tilsæt Finsbury London Dry Gin.","Tilsæt friskpresset citronsaft.","Tilsæt Sprite.","Hæld Shake-It Mixer Grenadine forsigtigt i."]},"ginBasilSmash":{"navn":"🌿 Gin Basil Smash","type":"Cocktail","smag":["Frisk","Bitter","Syrlig"],"ingredienser":["6 cl Hendrick's Gin","4 cl Shake-It Mixer Sugar Cane","3 cl Friskpresset Citronsaft","20 stk Basilikumblade","Isterninger"],"lagerIngredienser":["Hendrick's Gin","Shake-It Mixer Sugar Cane","Friskpresset Citronsaft","Basilikumblade"],"fremgangsmaade":["Kom basilikumblade og citronsaft i shakeren.","Mos det sammen.","Fyld isterninger i shakeren.","Tilsæt Hendrick's Gin.","Tilsæt Shake-It Mixer Sugar Cane.","Ryst i 15 sekunder.","Si over i et glas med is."]},"ginRhubarbTonic":{"navn":"🌸 Gin & Rhubarb Tonic","type":"Cocktail","smag":["Frisk","Bitter"],"ingredienser":["5 cl Hendrick's Gin","20 cl Birdcage Rhubarb Tonic Zero Sugar","Isterninger"],"lagerIngredienser":["Hendrick's Gin","Birdcage Rhubarb Tonic Zero Sugar"],"fremgangsmaade":["Fyld et vinglas halvt med is.","Tilsæt Hendrick's Gin.","Tilsæt Birdcage Rhubarb Tonic.","Rør forsigtigt rundt."]},"french75":{"navn":"🥂 French 75","type":"Cocktail","smag":["Syrlig","Bitter"],"ingredienser":["10 cl Laurent-Perrier Champagne","4 cl Hendrick's Gin","0,5 cl Shake-It Mixer Sugar Cane","1,5 cl Friskpresset Citronsaft","Isterninger"],"lagerIngredienser":["Laurent-Perrier Champagne","Hendrick's Gin","Shake-It Mixer Sugar Cane","Friskpresset Citronsaft"],"fremgangsmaade":["Fyld isterninger i shakeren.","Tilsæt Hendrick's Gin.","Tilsæt Shake-It Mixer Sugar Cane.","Tilsæt friskpresset citronsaft.","Ryst i 10 sekunder.","Si over i et champagneglas.","Top op med champagne."]},"oasiumSpritz":{"navn":"🌞 Hendrick's Oasium Spritz","type":"Cocktail","smag":["Sød","Bitter","Frugtig"],"ingredienser":["3 cl Hendrick's Oasium Gin","2 cl Shake-It Mixer Passion Fruit","12 cl Cinzano Prosecco","Isterninger"],"lagerIngredienser":["Hendrick's Oasium Gin","Shake-It Mixer Passion Fruit","Cinzano Prosecco"],"fremgangsmaade":["Fyld isterninger i et vinglas.","Tilsæt Hendrick's Oasium Gin.","Tilsæt Shake-It Mixer Passion Fruit.","Top op med Cinzano Prosecco."]},"floraAdoraSpritz":{"navn":"🌸 Hendrick's Flora Adora Spritz","type":"Cocktail","smag":["Sød","Frugtig"],"ingredienser":["3 cl Hendrick's Flora Adora Gin","2 cl Koncentreret Hindbærsaft","12 cl Cinzano Prosecco","Isterninger"],"lagerIngredienser":["Hendrick's Flora Adora Gin","Koncentreret Hindbærsaft","Cinzano Prosecco"],"fremgangsmaade":["Fyld isterninger i et vinglas.","Tilsæt Hendrick's Flora Adora Gin.","Tilsæt koncentreret hindbærsaft.","Top op med Cinzano Prosecco."]},"daiquiri":{"navn":"🍋 Daiquiri","type":"Cocktail","smag":["Syrlig","Frisk"],"ingredienser":["5 cl Cucullo Platino Hvid Rom","2 cl Shake-It Mixer Sugar Cane","3 cl Friskpresset Limesaft","Isterninger"],"lagerIngredienser":["Cucullo Platino Hvid Rom","Shake-It Mixer Sugar Cane","Friskpresset Limesaft"],"fremgangsmaade":["Fyld isterninger i en shaker.","Tilsæt rom.","Tilsæt limesaft.","Tilsæt Shake-It Mixer Sugar Cane.","Ryst i 10 sekunder.","Si over i et glas."]},"pineappleDaiquiri":{"navn":"🍍 Pineapple Daiquiri","type":"Cocktail","smag":["Sød"],"ingredienser":["4 cl Cucullo Platino Hvid Rom","4 cl Shake-It Mixer Pineapple","2 cl Friskpresset Limesaft","Isterninger"],"lagerIngredienser":["Cucullo Platino Hvid Rom","Shake-It Mixer Pineapple","Friskpresset Limesaft"],"fremgangsmaade":["Fyld isterninger i en shaker.","Tilsæt rom.","Tilsæt Shake-It Mixer Pineapple.","Tilsæt friskpresset limesaft.","Ryst drinken.","Si over i et glas."]},"strawberryDaiquiri":{"navn":"🍓 Strawberry Daiquiri","type":"Cocktail","smag":["Sød","Frugtig"],"ingredienser":["4 cl Hvid Rom","4 cl Shake-It Mixer Strawberry","2 cl Shake-It Mixer Lime","5 stk Jordbær","Isterninger"],"lagerIngredienser":["Hvid Rom","Shake-It Mixer Strawberry","Shake-It Mixer Lime","Jordbær"],"fremgangsmaade":["Fyld isterninger i blenderen.","Tilsæt rom.","Tilsæt Shake-It Mixer Strawberry.","Tilsæt Shake-It Mixer Lime.","Tilsæt jordbær.","Blend til en cremet konsistens.","Hæld over i et glas."]},"orangeDaiquiri":{"navn":"🍊 Orange Daiquiri","type":"Cocktail","smag":["Sød","Stærk"],"ingredienser":["2 cl Mount Gay Eclipse Rom","2 cl Cointreau Triple Sec Likør","1 cl Shake-It Mixer Sugar Cane","1 cl Friskpresset Limesaft","1 cl Friskpresset Appelsinsaft","Isterninger"],"lagerIngredienser":["Mount Gay Eclipse Rom","Cointreau Triple Sec Likør","Shake-It Mixer Sugar Cane","Friskpresset Limesaft","Friskpresset Appelsinsaft"],"fremgangsmaade":["Fyld isterninger i shakeren.","Tilsæt rom.","Tilsæt Cointreau.","Tilsæt Shake-It Mixer Sugar Cane.","Tilsæt friskpresset limesaft.","Tilsæt friskpresset appelsinsaft.","Ryst i 10 sekunder.","Si over i et glas."]},"bellaDonnaDaiquiri":{"navn":"✨ Bella Donna Daiquiri","type":"Cocktail","smag":["Sød","Krydret"],"ingredienser":["3,5 cl Cucullo Reserva 12 Rom","4,5 cl Villa Massa Amaretto","0,5 cl Shake-It Mixer Sugar Cane","1,5 cl Friskpresset Citronsaft","Sukker","Kanel","Isterninger"],"lagerIngredienser":["Cucullo Reserva 12 Rom","Villa Massa Amaretto","Shake-It Mixer Sugar Cane","Friskpresset Citronsaft","Sukker","Kanel"],"fremgangsmaade":["Bland sukker og kanel.","Lav en sukker-kanel kant på glasset.","Fyld isterninger i shakeren.","Tilsæt rom.","Tilsæt amaretto.","Tilsæt Shake-It Mixer Sugar Cane.","Tilsæt friskpresset citronsaft.","Ryst i 10 sekunder.","Si over i glasset."]},"daiquiriTimian":{"navn":"🌿 Daiquiri Timian","type":"Cocktail","smag":["Sød","Stærk"],"ingredienser":["4 cl Ron Matusalem Gran Reserva Solera 15 Rom","1,5 cl Shake-It Mixer Sugar Cane","2 cl Friskpresset Limesaft","2 Kviste Timian","Isterninger"],"lagerIngredienser":["Ron Matusalem Gran Reserva Solera 15 Rom","Shake-It Mixer Sugar Cane","Friskpresset Limesaft","Timian"],"fremgangsmaade":["Fyld isterninger i shakeren.","Tilsæt rom.","Tilsæt Shake-It Mixer Sugar Cane.","Tilsæt friskpresset limesaft.","Ryst i 10 sekunder.","Si over i et glas."]},"darkAndStormy":{"navn":"⛈️ Dark & Stormy","type":"Cocktail","smag":["Syrlig","Krydret"],"ingredienser":["5 cl Cucullo Reserva 12 Rom","1 cl Friskpresset Limesaft","10 cl Ginger Beer","2 dråber Angostura Aromatic Bitter","Isterninger"],"lagerIngredienser":["Cucullo Reserva 12 Rom","Friskpresset Limesaft","Ginger Beer","Angostura Aromatic Bitter"],"fremgangsmaade":["Fyld glasset med isterninger.","Tilsæt rom.","Tilsæt friskpresset limesaft.","Top med Ginger Beer.","Tilsæt Angostura Aromatic Bitter."]},"pineappleDarkAndStormy":{"navn":"🍍⛈️ Pineapple Dark & Stormy","type":"Cocktail","smag":["Sød"],"ingredienser":["4 cl Cucullo Platino Hvid Rom","2 cl Shake-It Mixer Pineapple","2 cl Friskpresset Limesaft","8 cl Ginger Beer","Isterninger"],"lagerIngredienser":["Cucullo Platino Hvid Rom","Shake-It Mixer Pineapple","Friskpresset Limesaft","Ginger Beer"],"fremgangsmaade":["Tilsæt rom.","Tilsæt Shake-It Mixer Pineapple.","Tilsæt friskpresset limesaft.","Top op med Ginger Beer.","Rør rundt."]},"passionFruitMojito":{"navn":"🌴 Passion Fruit Mojito","type":"Cocktail","smag":["Sød","Frugtig"],"ingredienser":["4 cl Shake-It Mixer Passion Fruit","4 cl Cucullo Platino Hvid Rom","1 Lime i både","5 Mynteblade","8 cl Danskvand","0,5 Passionfrugt","Isterninger"],"lagerIngredienser":["Shake-It Mixer Passion Fruit","Cucullo Platino Hvid Rom","Lime","Mynteblade","Danskvand","Passionfrugt"],"fremgangsmaade":["Kom lime og mynte i glasset.","Mas dem let.","Tilsæt Passion Fruit Mixer.","Tilsæt rom.","Fyld glasset med is.","Top op med danskvand."]},"strawberryMojito":{"navn":"🍓 Strawberry Mojito","type":"Cocktail","smag":["Sød","Frugtig"],"ingredienser":["5 cl Cucullo Platino Hvid Rom","2 cl Shake-It Mixer Strawberry","3 cl Friskpresset Limesaft","1 tsk Rørsukker","8 cl Danskvand","8 Mynteblade","2 Jordbær","Knust Is"],"lagerIngredienser":["Cucullo Platino Hvid Rom","Shake-It Mixer Strawberry","Friskpresset Limesaft","Rørsukker","Danskvand","Mynteblade","Jordbær"],"fremgangsmaade":["Nulr myntebladene mellem fingrene.","Kom dem i glasset.","Tilsæt rom.","Tilsæt Shake-It Mixer Strawberry.","Tilsæt friskpresset limesaft.","Tilsæt rørsukker.","Fyld glasset med knust is.","Top med danskvand.","Rør forsigtigt rundt."]},"pinaColada":{"navn":"🥥 Piña Colada","type":"Cocktail","smag":["Sød"],"ingredienser":["4 cl Cucullo Platino Hvid Rom","10 cl Ananasjuice","3 cl Kokoscreme","1,5 cl Friskpresset Limesaft","Isterninger"],"lagerIngredienser":["Cucullo Platino Hvid Rom","Ananasjuice","Kokoscreme","Friskpresset Limesaft"],"fremgangsmaade":["Fyld isterninger i shakeren.","Tilsæt rom.","Tilsæt ananasjuice.","Tilsæt kokoscreme.","Tilsæt friskpresset limesaft.","Ryst i 10 sekunder.","Si over i et glas."]},"blueHawaiian":{"navn":"🌊 Blue Hawaiian","type":"Cocktail","smag":["Sød"],"ingredienser":["4 cl Hvid Rom","1,5 cl Shake-It Mixer Sugar Cane","1 cl Shake-It Mixer Blue Curacao","1,5 cl Friskpresset Limesaft","6 cl Ananasjuice","2 tsk Kokoscreme","Isterninger"],"lagerIngredienser":["Hvid Rom","Shake-It Mixer Sugar Cane","Shake-It Mixer Blue Curacao","Friskpresset Limesaft","Ananasjuice","Kokoscreme"],"fremgangsmaade":["Fyld glasset med isterninger.","Tilsæt rom.","Tilsæt Sugar Cane Mixer.","Tilsæt Blue Curacao Mixer.","Tilsæt limesaft.","Tilsæt ananasjuice.","Tilsæt kokoscreme.","Rør forsigtigt rundt."]},"lemonBasilDaiquiri":{"navn":"🍋🌿 Lemon Basil Daiquiri","type":"Cocktail","smag":["Frisk","Syrlig"],"ingredienser":["4 cl Cucullo Platino Hvid Rom","1,5 cl Shake-It Mixer Sugar Cane","5 cl Friskpresset Citronsaft","40 Basilikumblade","Isterninger"],"lagerIngredienser":["Cucullo Platino Hvid Rom","Shake-It Mixer Sugar Cane","Friskpresset Citronsaft","Basilikumblade"],"fremgangsmaade":["Fyld isterninger i blenderen.","Tilsæt rom.","Tilsæt Shake-It Mixer Sugar Cane.","Tilsæt friskpresset citronsaft.","Tilsæt basilikumblade.","Blend til en cremet konsistens.","Hæld over i et glas."]},"coconutMartini":{"navn":"🥥 Coconut Martini","type":"Cocktail","smag":["Sød","Frisk"],"ingredienser":["3,5 cl Licor 43","3 cl Cucullo Platino Hvid Rom","1,5 cl Kokoscreme","1 cl Ananasjuice","Isterninger"],"lagerIngredienser":["Licor 43","Cucullo Platino Hvid Rom","Kokoscreme","Ananasjuice"],"fremgangsmaade":["Fyld isterninger i shakeren.","Tilsæt Licor 43.","Tilsæt rom.","Tilsæt kokoscreme.","Tilsæt ananasjuice.","Ryst godt.","Si over i et glas."]},"limoncelloSpritz":{"navn":"🍋 Limoncello Spritz","type":"Cocktail","smag":["Frisk","Syrlig"],"ingredienser":["8 cl Cinzano Prosecco","6 cl Villa Massa Limoncello Likør","6 cl Danskvand","Isterninger"],"lagerIngredienser":["Cinzano Prosecco","Villa Massa Limoncello Likør","Danskvand"],"fremgangsmaade":["Fyld isterninger i glasset.","Tilsæt prosecco.","Tilsæt limoncello.","Top op med danskvand.","Rør forsigtigt rundt."]},"cloudyLemon":{"navn":"☁️🍋 Cloudy Lemon","type":"Cocktail","smag":["Sød","Syrlig"],"ingredienser":["2 cl Licor 43","4 cl Villa Massa Limoncello Likør","2 cl Shake-It Mixer Sugar Cane","3 cl Friskpresset Citronsaft","3 cl Fløde","Isterninger"],"lagerIngredienser":["Licor 43","Villa Massa Limoncello Likør","Shake-It Mixer Sugar Cane","Friskpresset Citronsaft","Fløde"],"fremgangsmaade":["Fyld isterninger i shakeren.","Tilsæt Licor 43.","Tilsæt Villa Massa Limoncello Likør.","Tilsæt Shake-It Mixer Sugar Cane.","Tilsæt friskpresset citronsaft.","Tilsæt fløde.","Ryst i 10 sekunder.","Si over i et glas."]},"koebenhavnerstang":{"navn":"🍍 Københavnerstang","type":"Cocktail","smag":["Sød"],"ingredienser":["4 cl Licor 43","4 cl Shake-It Mixer Pineapple","10 cl Sprite","2 tsk Flødeskum","Isterninger"],"lagerIngredienser":["Licor 43","Shake-It Mixer Pineapple","Sprite","Flødeskum"],"fremgangsmaade":["Fyld isterninger i glasset.","Tilsæt Licor 43.","Tilsæt Shake-It Mixer Pineapple.","Top op med Sprite.","Rør rundt.","Top med flødeskum."]},"balon43":{"navn":"🍊 Balon 43","type":"Cocktail","smag":["Sød","Syrlig"],"ingredienser":["3,5 cl Licor 43","10 cl Danskvand","1 cl Friskpresset Citronsaft","Isterninger"],"lagerIngredienser":["Licor 43","Danskvand","Friskpresset Citronsaft"],"fremgangsmaade":["Fyld isterninger i glasset.","Tilsæt danskvand.","Tilsæt Licor 43.","Tilsæt friskpresset citronsaft.","Rør forsigtigt rundt."]},"mangoMimosa":{"navn":"🥭🥂 Mango Mimosa","type":"Cocktail","smag":["Sød"],"ingredienser":["2 cl Shake-It Mixer Mango","8 cl Cinzano Prosecco"],"lagerIngredienser":["Shake-It Mixer Mango","Cinzano Prosecco"],"fremgangsmaade":["Tilsæt Shake-It Mixer Mango.","Tilsæt Cinzano Prosecco.","Rør forsigtigt rundt."]},"bellini":{"navn":"🍑🥂 Bellini","type":"Cocktail","smag":["Sød","Frisk"],"ingredienser":["10 cl Laurent-Perrier, La Cuvée Brut Champagne","5 cl Ferskenpuré"],"lagerIngredienser":["Laurent-Perrier, La Cuvée Brut Champagne","Ferskenpuré"],"fremgangsmaade":["Tilsæt ferskenpuré.","Tilsæt champagne.","Rør forsigtigt rundt."]},"mangoHolidayMocktail":{"navn":"🥭✨ Mango Holiday Mocktail","type":"Cocktail","smag":["Sød"],"ingredienser":["3 cl Shake-It Mixer Mango","5 cl Ananasjuice","2 cl Coco Lopez","2 cl Friskpresset Limesaft","2 cl Danskvand","Isterninger"],"lagerIngredienser":["Shake-It Mixer Mango","Ananasjuice","Coco Lopez","Friskpresset Limesaft","Danskvand"],"fremgangsmaade":["Fyld isterninger i shakeren.","Tilsæt Shake-It Mixer Mango.","Tilsæt ananasjuice.","Tilsæt Coco Lopez.","Tilsæt friskpresset limesaft.","Ryst i 10 sekunder.","Si over i et glas.","Top op med danskvand."]},"aperolSpritz":{"navn":"🍊 Aperol Spritz","type":"Cocktail","smag":["Sød","Bitter","Frisk"],"ingredienser":["6 cl Aperol","9 cl Prosecco","3 cl Danskvand","Isterninger"],"lagerIngredienser":["Aperol","Prosecco","Danskvand"],"fremgangsmaade":["Fyld et stort vinglas med isterninger.","Tilsæt Aperol.","Tilsæt Prosecco.","Top med danskvand.","Rør forsigtigt rundt."]},"tequilaSunrise":{"navn":"🌅 Tequila Sunrise","type":"Cocktail","smag":["Sød","Frugtig"],"ingredienser":["4 cl Tequila","12 cl Appelsinjuice","2 cl Grenadine","Isterninger"],"lagerIngredienser":["Tequila","Appelsinjuice","Grenadine"],"fremgangsmaade":["Fyld glasset med isterninger.","Tilsæt tequila.","Tilsæt appelsinjuice.","Hæld grenadine langsomt i.","Lad grenadinen synke til bunden."]},"mojito":{"navn":"🌿 Mojito","type":"Cocktail","smag":["Frisk","Syrlig"],"ingredienser":["5 cl Hvid Rom","3 cl Friskpresset Limesaft","1 tsk Rørsukker","8 cl Danskvand","8 Mynteblade","Knust Is"],"lagerIngredienser":["Hvid Rom","Friskpresset Limesaft","Rørsukker","Danskvand","Mynteblade"],"fremgangsmaade":["Kom mynte og rørsukker i glasset.","Tilsæt limesaft.","Fyld glasset med knust is.","Tilsæt rom.","Top med danskvand.","Rør forsigtigt rundt."]},"ginTonic":{"navn":"🍸 Gin & Tonic","type":"Cocktail","smag":["Frisk","Bitter"],"ingredienser":["5 cl Gin","15 cl Tonic","Isterninger"],"lagerIngredienser":["Gin","Tonic"],"fremgangsmaade":["Fyld glasset med isterninger.","Tilsæt gin.","Top med tonic.","Rør forsigtigt rundt."]}};
+function harIngrediens(navn){
+
+const varianter =
+ingrediensMatch[navn];
+
+if(!varianter){
+return false;
+}
+
+for(
+let i = 0;
+i < varianter.length;
+i++
+){
+
+const flaske =
+varianter[i];
+
+if(
+AKTUELLE_LAGERVARER.has(flaske) &&
+(localStorage.getItem("lager_"+flaske)==="true" || (flaske==="Tonic" && localStorage.getItem("lager_Almindelig tonic")==="true" && localStorage.getItem("lager_Tonic")===null))
+){
+return true;
+}
+
+}
+
+return false;
+
+}
+
+// Fase 3: Personlige statusser. Lager og indkøb er fortsat fælles.
+const PROFILVALG_KEY = 'clara_valgte_profiler_v1';
+const STATUSFELTER = ['vilProeve','smagt','lavetSelv','favorit','kanLide','kanIkkeLide'];
+function standardStatus(){return {vilProeve:false,smagt:false,lavetSelv:false,favorit:false,kanLide:false,kanIkkeLide:false};}
+function aktiveProfiler(){
+ try {const saved=JSON.parse(localStorage.getItem(PROFILVALG_KEY)||'["clara"]');
+  if(Array.isArray(saved)){const valid=saved.filter(x=>x==='clara'||x==='mor');if(valid.length)return [...new Set(valid)];}}
+ catch(e){}
+ return ['clara'];
+}
+function hentProfilStatus(id,profil){
+ const key='cocktailprofil_'+profil+'_'+id;
+ let raw=localStorage.getItem(key);
+ // Tidligere cocktailstatusser tilhører Clara. De læses uden at blive slettet.
+ if(raw===null && profil==='clara')raw=localStorage.getItem('cocktail_'+id);
+ if(!raw)return standardStatus();
+ try {const parsed=JSON.parse(raw);const result=standardStatus();
+  for(const field of STATUSFELTER)result[field]=parsed[field]===true;
+  return result;
+ } catch(e){return standardStatus();}
+}
+function hentData(id){
+ const selected=aktiveProfiler();
+ if(selected.length===1)return hentProfilStatus(id,selected[0]);
+ // Ved fælles valg er en status kun fælles, hvis begge har den.
+ const result=standardStatus();
+ for(const field of STATUSFELTER){result[field]=selected.every(profil=>hentProfilStatus(id,profil)[field]);}
+ return result;
+}
+function gemData(id,data){
+ const selected=aktiveProfiler();
+ if(selected.length!==1)return;
+ localStorage.setItem('cocktailprofil_'+selected[0]+'_'+id,JSON.stringify(data));
+}
+function toggleStatus(id,type){
+ if(aktiveProfiler().length!==1)return;
+ const data=hentData(id);
+ data[type]=!data[type];
+ if(data[type] && type==='kanLide')data.kanIkkeLide=false;
+ if(data[type] && type==='kanIkkeLide'){data.kanLide=false;data.favorit=false;}
+ if(data[type] && type==='favorit')data.kanIkkeLide=false;
+ gemData(id,data);
+ opdaterStatusVisning();opdaterTaellere();visOpskrift(id);visAnbefalinger();
+}
+function opdaterProfilvalg(){
+ const selected=aktiveProfiler();
+ const begge=selected.length===2;
+ const mode=begge?'begge':selected[0];
+ document.getElementById('profilAktivTekst').textContent=begge?'Clara + Mor':selected[0]==='clara'?'Clara':'Mor';
+ 
+for(const [id,data] of Object.entries(opskrifter)){
+ if(document.querySelector('.kort[data-id="'+id+'"]'))continue;
+ const card=document.createElement('div');card.className='kort';card.dataset.id=id;
+ card.dataset.type=data.type;card.dataset.smag=(data.smag||[]).join(',');
+ const title=document.createElement('h3');title.textContent=data.navn;
+ const status=document.createElement('div');status.className='statusVisning';
+ card.append(title,status);card.addEventListener('click',()=>visOpskrift(id));
+ document.getElementById('listeSide').append(card);
+}
+document.querySelectorAll('.profilknap').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.profiler===mode)));
+ document.getElementById('profilBesked').textContent=begge
+ ? 'Fælles status vises kun, hvis begge har markeret den. Vælg én profil for at redigere.'
+ : (selected[0]==='clara'?'Claras':'Mors')+' personlige cocktailstatusser vises.';
+ opdaterStatusVisning();opdaterTaellere();
+}
+function skiftProfiler(mode){
+ const next=mode==='begge'?['clara','mor']:[mode];
+ localStorage.setItem(PROFILVALG_KEY,JSON.stringify(next));
+ opdaterProfilvalg();
+ document.getElementById('profilPanel').open=false;
+ visAnbefalinger();
+}
+function statusKnapper(id){
+
+const data = hentData(id);
+
+if(aktiveProfiler().length===2){
+ return '<p class="profilinfo">👥 Begge profiler er valgt. Vælg Clara eller Mor alene for at ændre personlige statusser.</p>';
+}
+return `
+
+<div class="statusknapper">
+
+<button onclick="toggleStatus('${id}','vilProeve')">
+⭐ Vil prøve
+</button>
+
+<button onclick="toggleStatus('${id}','smagt')">
+🍹 Smagt
+</button>
+
+<button onclick="toggleStatus('${id}','lavetSelv')">
+✅ Lavet selv
+</button>
+
+<button onclick="toggleStatus('${id}','kanLide')">
+👍 Kan lide
+</button>
+
+<button onclick="toggleStatus('${id}','favorit')">
+❤️ Favorit
+</button>
+
+<button onclick="toggleStatus('${id}','kanIkkeLide')">
+🚫 Kan ikke lide
+</button>
+
+</div>
+
+`;
+
+}
+
+function visOpskrift(id){
+
+const data = opskrifter[id];
+
+if(!data){
+    console.log("Mangler opskrift:", id);
+    return;
+}
+
+const statusData = hentData(id);
+
+let smagTekst = "";
+
+if(data.smag){
+
+smagTekst =
+data.smag.join(", ");
+
+}
+
+
+const mangler =
+tjekCocktailLager(
+
+data.lagerIngredienser
+? data.lagerIngredienser
+: data.ingredienser
+
+);
+
+let lagerStatus = "";
+
+if(mangler === 0){
+
+lagerStatus =
+"✔️ Kan laves nu";
+
+}
+else if(mangler === 1){
+
+lagerStatus =
+"🟡 Mangler 1 ingrediens";
+
+}
+else if(mangler === 2){
+
+lagerStatus =
+"🟠 Mangler 2 ingredienser";
+
+}
+else{
+
+lagerStatus =
+"🔴 Mangler " +
+mangler +
+" ingredienser";
+
+}
+
+document.getElementById("mainLayout").style.display = "none";
+document.getElementById("opskriftSide").style.display = "block";
+
+let ingrediensListe = "";
+
+if(data.lagerIngredienser){
+
+ingrediensListe =
+lavLagerListe(
+data.lagerIngredienser
+);
+
+}
+else{
+
+ingrediensListe =
+lavLagerListe(
+data.ingredienser
+);
+
+}
+let maengdeListe = "";
+let fremgangsListe = "";
+
+if(data.fremgangsmaade){
+
+data.fremgangsmaade.forEach(function(trin){
+
+fremgangsListe +=
+"<div>" +
+trin +
+"</div>";
+
+});
+
+}
+if(data.lagerIngredienser){
+
+data.ingredienser.forEach(function(item){
+
+maengdeListe +=
+"<div>• " +
+item +
+"</div>";
+
+});
+
+}
+let statusTekst = "";
+
+if(statusData.vilProeve) statusTekst += "⭐ ";
+if(statusData.smagt) statusTekst += "🍹 ";
+if(statusData.lavetSelv) statusTekst += "✅ ";
+if(statusData.favorit) statusTekst += "❤️ ";
+if(statusData.kanLide) statusTekst += "👍 ";
+if(statusData.kanIkkeLide) statusTekst += "🚫 ";
+
+document.getElementById("opskriftIndhold").innerHTML =
+
+'<button class="tilbage" onclick="lukOpskrift()">← Tilbage</button>' +
+
+'<h2>' + data.navn + '</h2>' +
+(data.note ? '<p style="padding:12px;background:#fff3c4;border-radius:10px;font-weight:bold">🧪 ' + data.note + '</p>' : '') +
+  '<button id="skærmKnap" type="button" aria-pressed="false">🔆 Hold skærmen tændt</button><p id="skærmBesked" role="status"></p>' +
+
+(data.type ?
+'<p><strong>Type:</strong> ' +
+data.type +
+'</p>'
+: '') +
+
+(data.smag ?
+'<p><strong>Smag:</strong> ' +
+smagTekst +
+'</p>'
+: '') +
+
+'<p><strong>' +
+lagerStatus +
+'</strong></p>' +
+
+'<p><strong>Status:</strong> ' +
+(statusTekst || "Ingen") +
+'</p>' +
+
+'<h3>Lagerkontrol</h3>' +
+
+ingrediensListe +
+
+(maengdeListe ?
+
+'<h3>Ingredienser</h3>' +
+maengdeListe
+
+: '') +
+
+
+(maengdeListe ?
+
+'<h3>Fremgangsmåde</h3>' +
+fremgangsListe
+
+: '') +
+
+statusKnapper(id) +
+'<button type="button" class="indkoebKnap" id="tilfoejIndkoeb">🛒 Tilføj manglende ingredienser</button>' +
+'<p id="indkoebBesked" role="status"></p>';
+document.getElementById('tilfoejIndkoeb').addEventListener('click', function(){ tilfoejManglendeIngredienser(id); });
+ document.getElementById('skærmKnap').addEventListener('click',slaaSkaermTilFra);
+ opdaterSkaermKnap();
+window.scrollTo(0,0);
+
+}
+
+function lukOpskrift(){
+ skaermOenske=false;slipSkaermLaas();
+
+document.getElementById("opskriftSide").style.display = "none";
+document.getElementById("mainLayout").style.display = "flex";
+
+window.scrollTo(0,0);
+
+}
+
+function opdaterStatusVisning(){
+
+document
+.querySelectorAll(".kort")
+.forEach(function(kort){
+
+const id = kort.dataset.id;
+const data = hentData(id);
+
+let tekst = "";
+
+if(data.vilProeve) tekst += "⭐ ";
+if(data.smagt) tekst += "🍹 ";
+if(data.lavetSelv) tekst += "✅ ";
+if(data.favorit) tekst += "❤️ ";
+if(data.kanLide) tekst += "👍 ";
+if(data.kanIkkeLide) tekst += "🚫 ";
+
+if(!opskrifter[id]){
+    return;
+}
+
+const mangler =
+tjekCocktailLager(
+(opskrifter[id].lagerIngredienser || opskrifter[id].ingredienser)
+);
+
+if(mangler === 0){
+
+tekst += " ✔️";
+
+}
+else if(mangler === 1){
+
+tekst += " 🟡";
+
+}
+else if(mangler === 2){
+
+tekst += " 🟠";
+
+}
+else{
+
+tekst += " 🔴";
+
+}
+kort.querySelector(".statusVisning").innerHTML = tekst;
+
+});
+
+}
+
+function opdaterTaellere(){
+
+let vilProeve = 0;
+let smagt = 0;
+let lavetSelv = 0;
+let favorit = 0;
+let kanLide = 0;
+let kanIkkeLide = 0;
+
+Object.keys(opskrifter)
+.forEach(function(id){
+
+const data = hentData(id);
+
+if(data.vilProeve) vilProeve++;
+if(data.smagt) smagt++;
+if(data.lavetSelv) lavetSelv++;
+if(data.favorit) favorit++;
+if(data.kanLide) kanLide++;
+if(data.kanIkkeLide) kanIkkeLide++;
+
+});
+
+document.getElementById("countVilProeve").innerText = vilProeve;
+document.getElementById("countSmagt").innerText = smagt;
+document.getElementById("countLavetSelv").innerText = lavetSelv;
+document.getElementById("countFavorit").innerText = favorit;
+document.getElementById("countKanLide").innerText = kanLide;
+document.getElementById("countKanIkkeLide").innerText = kanIkkeLide;
+
+}
+
+function filterStatus(type){
+ if(aktivCocktailVisning==='forslag')visCocktailListe();
+
+document.querySelectorAll(".kort")
+.forEach(function(kort){
+
+const data =
+hentData(kort.dataset.id);
+
+kort.style.display =
+data[type]
+? "block"
+: "none";
+
+});
+
+}
+function opdaterLagerTaellere(){
+
+let kanLaves = 0;
+let mangler1 = 0;
+let mangler2 = 0;
+let mangler3 = 0;
+
+Object.keys(opskrifter)
+.forEach(function(id){
+
+const mangler =
+tjekCocktailLager(
+(opskrifter[id].lagerIngredienser || opskrifter[id].ingredienser)
+);
+
+if(mangler === 0){
+
+kanLaves++;
+
+}
+else if(mangler === 1){
+
+mangler1++;
+
+}
+else if(mangler === 2){
+
+mangler2++;
+
+}
+else{
+
+mangler3++;
+
+}
+
+});
+
+document.getElementById(
+"countKanLaves"
+).innerText = kanLaves;
+
+document.getElementById(
+"countMangler1"
+).innerText = mangler1;
+
+document.getElementById(
+"countMangler2"
+).innerText = mangler2;
+
+document.getElementById(
+"countMangler3"
+).innerText = mangler3;
+
+}
+function filterLager(antal){
+ if(aktivCocktailVisning==='forslag')visCocktailListe();
+document
+.querySelectorAll(".kort")
+.forEach(function(kort){
+
+const id =
+kort.dataset.id;
+
+if(!opskrifter[id]){
+    return;
+}
+
+const mangler =
+tjekCocktailLager(
+(opskrifter[id].lagerIngredienser || opskrifter[id].ingredienser)
+);
+
+let vis = false;
+
+if(
+antal === 0 &&
+mangler === 0
+){
+vis = true;
+}
+
+if(
+antal === 1 &&
+mangler === 1
+){
+vis = true;
+}
+
+if(
+antal === 2 &&
+mangler === 2
+){
+vis = true;
+}
+
+if(
+antal === 3 &&
+mangler >= 3
+){
+vis = true;
+}
+
+kort.style.display =
+vis
+? "block"
+: "none";
+
+});
+
+}
+
+function sorterEfterLager(){
+ if(aktivCocktailVisning==='forslag')visCocktailListe();
+
+const container =
+document.getElementById("listeSide");
+
+const kort =
+Array.from(
+container.querySelectorAll(".kort")
+);
+
+kort.sort(function(a,b){
+
+const manglerA =
+tjekCocktailLager(
+(opskrifter[a.dataset.id].lagerIngredienser || opskrifter[a.dataset.id].ingredienser)
+);
+
+const manglerB =
+tjekCocktailLager(
+(opskrifter[b.dataset.id].lagerIngredienser || opskrifter[b.dataset.id].ingredienser)
+);
+
+return manglerA - manglerB;
+
+});
+
+kort.forEach(function(kort){
+
+container.appendChild(kort);
+
+});
+
+}
+function visAlleCocktails(){
+ if(aktivCocktailVisning==='forslag')visCocktailListe();
+
+document.querySelectorAll(".kort")
+.forEach(function(kort){
+
+kort.style.display = "block";
+
+});
+
+}
+
+function anvendFiltre(){
+ if(aktivCocktailVisning==='forslag')visCocktailListe();
+
+const soegning =
+document.getElementById("soegning")
+.value
+.toLowerCase();
+
+const aktiveTyper =
+Array.from(
+document.querySelectorAll(".typeFilter:checked")
+).map(cb => cb.value);
+
+const aktiveSmage =
+Array.from(
+document.querySelectorAll(".smagFilter:checked")
+).map(cb => cb.value);
+
+document.querySelectorAll(".kort")
+.forEach(function(kort){
+
+let vis = true;
+
+const navn =
+kort.innerText.toLowerCase();
+
+const type =
+kort.dataset.type;
+
+const smag =
+kort.dataset.smag;
+
+if(!navn.includes(soegning)){
+vis = false;
+}
+
+if(
+aktiveTyper.length > 0 &&
+!aktiveTyper.includes(type)
+){
+vis = false;
+}
+
+if(
+aktiveSmage.length > 0 &&
+!aktiveSmage.includes(smag)
+){
+vis = false;
+}
+
+kort.style.display =
+vis ? "block" : "none";
+
+});
+
+}
+
+document.querySelectorAll(".kort")
+.forEach(function(kort){
+
+kort.addEventListener(
+"click",
+function(){
+
+visOpskrift(
+this.dataset.id
+);
+
+}
+);
+
+});
+
+document
+.getElementById("soegning")
+.addEventListener(
+"input",
+anvendFiltre
+);
+
+document
+.querySelectorAll(".typeFilter")
+.forEach(function(cb){
+
+cb.addEventListener(
+"change",
+anvendFiltre
+);
+
+});
+
+document
+.querySelectorAll(".smagFilter")
+.forEach(function(cb){
+
+cb.addEventListener(
+"change",
+anvendFiltre
+);
+
+});
+
+
+// Regelbaserede forslag: cocktails vurderes først, ingredienser derefter.
+// Allergi/må ikke bruges er altid en hård udelukkelse.
+function hentIngrediensPraef(profil){
+ try{const obj=JSON.parse(localStorage.getItem('ingredienspraef_v1_'+profil)||'{}');
+ return obj&&typeof obj==='object'&&!Array.isArray(obj)?obj:{};
+ }catch(e){return {};}
+}
+function relevanteIngrediensNavne(ingrediens){
+ // Forbind opskriftens generiske navne med kendte erstatninger.
+ // Smagsatte varianter, der ikke er i ingrediensMatch, tæller ikke som neutral spiritus.
+ const names=new Set([ingrediens]);
+ const variants=ingrediensMatch[ingrediens]||[ingrediens];
+ for(const item of variants)names.add(item);
+ // En generisk kategori (Gin, Hvid Rom, Vodka osv.) kan også være vurderet.
+ for(const key of ['Gin','Vodka','Rom','Hvid Rom','Tequila','Tonic','Prosecco','Grenadine']){
+  const group=ingrediensMatch[key]||[];
+  if(group.includes(ingrediens))names.add(key);
+ }
+ return names;
+}
+function vurderCocktail(id,selected){
+ const recipe=opskrifter[id];if(!recipe)return null;
+ const ingredients=recipe.lagerIngredienser||[];
+ const evaluations=[];let score=0;let excluded=false;let reasons=[];
+ for(const profil of selected){
+  const label=profil==='clara'?'Clara':'Mor';
+  const status=hentProfilStatus(id,profil);
+  const prefs=hentIngrediensPraef(profil);
+  let allergy=[];let negative=[];let positive=0;
+  for(const ingredient of ingredients){
+   const aliases=relevanteIngrediensNavne(ingredient);
+   const values=[...aliases].map(name=>({name,value:prefs[name] || (name==="Tonic"?prefs["Almindelig tonic"]:undefined)}));
+   const blocked=values.find(x=>x.value==='allergi');
+   if(blocked){allergy.push(ingredient);continue;}
+   if(values.some(x=>x.value==='kanIkkeLide'))negative.push(ingredient);
+   if(values.some(x=>x.value==='elsker'))positive+=2;
+   else if(values.some(x=>x.value==='kanLide'))positive+=1;
+  }
+  if(allergy.length){excluded=true;reasons.push(label+': må ikke få '+[...new Set(allergy)].join(', '));}
+  if(status.kanIkkeLide){excluded=true;reasons.push(label+': kan ikke lide cocktailen');}
+  if(status.favorit){score+=12;reasons.push(label+': favorit ❤️');}
+  else if(status.kanLide){score+=8;reasons.push(label+': kan lide 👍');}
+  else if(status.smagt){score+=1;reasons.push(label+': smagt, men ikke vurderet');}
+  else if(status.vilProeve){score+=2;reasons.push(label+': vil prøve');}
+  else reasons.push(label+': cocktailen er ikke vurderet');
+  // En kendt positiv cocktailvurdering overtrumfer almindelig ingrediensmodvilje.
+  if(status.favorit||status.kanLide){
+   if(negative.length)reasons.push(label+': cocktailvurderingen vejer højere end ingredienspræferencen');
+  }else{
+   score+=Math.min(positive,5);
+   score-=negative.length*3;
+   if(negative.length)reasons.push(label+': bryder sig ikke om '+[...new Set(negative)].join(', '));
+   else if(positive)reasons.push(label+': positive ingredienspræferencer');
+  }
+  evaluations.push(status);
+ }
+ if(excluded)return {id,excluded:true,reasons,score:-999};
+ const liked=evaluations.filter(x=>x.favorit||x.kanLide).length;
+ const level=liked===selected.length?'💚 Passer til alle':liked>0?'🟡 Muligt fælles forslag':'✨ Nyt forslag';
+ const missing=tjekCocktailLager(ingredients);
+ return {id,excluded:false,score,level,missing,reasons,navn:recipe.navn};
+}
+function beregnAnbefalinger(selected=aktiveProfiler()){
+ return Object.keys(opskrifter).map(id=>vurderCocktail(id,selected))
+  .filter(x=>x&&!x.excluded)
+  .sort((a,b)=>b.score-a.score||a.missing-b.missing||a.navn.localeCompare(b.navn,'da'));
+}
+function visAnbefalinger(){
+ const selected=aktiveProfiler();
+ const onlyStock=document.getElementById('anbefKunLager').checked;
+ const all=beregnAnbefalinger(selected);
+ const results=onlyStock?all.filter(x=>x.missing===0):all;
+ const list=document.getElementById('anbefListe');list.replaceChildren();
+ document.getElementById('anbefStatus').textContent=results.length+' forslag til '+(selected.length===2?'Clara og Mor':selected[0]==='clara'?'Clara':'Mor')+'. '+(Object.keys(opskrifter).length-all.length)+' cocktails er fravalgt på grund af vurderinger eller ingredienser, der ikke må bruges.';
+ if(!results.length){const p=document.createElement('p');p.textContent='Ingen forslag passer til de valgte filtre og præferencer.';list.append(p);return;}
+ for(const result of results){
+  const card=document.createElement('article');card.className='anbefKort';
+  const title=document.createElement('h3');title.textContent=result.navn;card.append(title);
+  const badge=document.createElement('span');badge.className='anbefBadge';badge.textContent=result.level;card.append(badge);
+  const stock=document.createElement('p');stock.textContent=result.missing===0?'✅ Kan laves nu':'🛒 Mangler '+result.missing+' ingrediens'+(result.missing===1?'':'er');card.append(stock);
+
+  const open=document.createElement('button');open.type='button';open.textContent='Se opskrift';open.addEventListener('click',()=>visOpskrift(result.id));card.append(open);
+  list.append(card);
+ }
+}
+
+
+let aktivCocktailVisning='liste';
+function lukMobilFiltreEfterValg(){
+ const sidebar=document.getElementById('mobilFiltre');
+ const btn=document.getElementById('mobilFilterKnap');
+ sidebar.classList.remove('mobilFiltreAaben');
+ btn.textContent='🔍 Vis filtre';btn.setAttribute('aria-expanded','false');
+}
+function saetCocktailVisning(mode){
+ aktivCocktailVisning=mode;
+ document.getElementById('anbefPanel').hidden=mode!=='forslag';
+ document.getElementById('cocktailListeOmraade').hidden=mode==='forslag';
+ document.getElementById('anbefMenuKnap').setAttribute('aria-pressed',String(mode==='forslag'));
+ if(mode==='forslag')visAnbefalinger();
+ lukMobilFiltreEfterValg();
+}
+function visCocktailforslag(){saetCocktailVisning('forslag');window.scrollTo(0,0);}
+function visCocktailListe(){saetCocktailVisning('liste');}
+// Screen Wake Lock only while a recipe is visible.
+let skaermLaas=null;
+let skaermOenske=false;
+async function opdaterSkaermKnap(besked){
+ const button=document.getElementById('skærmKnap');
+ const status=document.getElementById('skærmBesked');
+ if(!button||!status)return;
+ button.textContent=skaermLaas?'🔆 Skærmen holdes tændt':'🔆 Hold skærmen tændt';
+ button.setAttribute('aria-pressed',String(!!skaermLaas));
+ status.textContent=besked||(!skaermLaas&&skaermOenske?'Skærmen kan ikke holdes tændt lige nu.':'');
+}
+async function slaaSkaermTilFra(){
+ if(skaermOenske){skaermOenske=false;await slipSkaermLaas();opdaterSkaermKnap('Funktionen er slået fra.');return;}
+ skaermOenske=true;await startSkaermLaas();
+}
+async function startSkaermLaas(){
+ if(!skaermOenske||skaermLaas||document.hidden)return;
+ if(!navigator.wakeLock||!navigator.wakeLock.request){skaermOenske=false;opdaterSkaermKnap('Din browser understøtter ikke funktionen.');return;}
+ try{
+  const lock=await navigator.wakeLock.request('screen');
+  if(!skaermOenske){await lock.release();return;}
+  skaermLaas=lock;
+  lock.addEventListener('release',()=>{if(skaermLaas===lock){skaermLaas=null;opdaterSkaermKnap();}});
+  opdaterSkaermKnap('Aktiv, mens opskriften er åben.');
+ }catch(e){opdaterSkaermKnap('Skærmen kunne ikke holdes tændt. Prøv igen, eller kontrollér batterisparetilstand.');}
+}
+async function slipSkaermLaas(){const lock=skaermLaas;skaermLaas=null;if(lock)try{await lock.release();}catch(e){}}
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden&&skaermOenske&&document.getElementById('opskriftSide').style.display==='block')startSkaermLaas();
+});
+
+document.querySelectorAll('.profilknap').forEach(button=>button.addEventListener('click',()=>skiftProfiler(button.dataset.profiler)));
+opdaterProfilvalg();
+document.getElementById('anbefKunLager').addEventListener('change',visAnbefalinger);
+saetCocktailVisning('liste');
+visAnbefalinger();
+opdaterLagerTaellere();
+
+function toggleMobilFiltre(){
+
+    const filtre =
+    document.getElementById("mobilFiltre");
+
+    const knap =
+    document.getElementById("mobilFilterKnap");
+
+    const aaben =
+    filtre.classList.toggle("mobilFiltreAaben");
+
+    knap.textContent =
+    aaben ? "✖ Skjul filtre" : "🔍 Vis filtre";
+
+    knap.setAttribute("aria-expanded", String(aaben));
+
+}
+
+
+function tilfoejManglendeIngredienser(id){
+ const recipe=opskrifter[id];
+ const message=document.getElementById('indkoebBesked');
+ if(!recipe||!message)return;
+ const missing=(recipe.lagerIngredienser||[]).filter(x=>!harIngrediens(x));
+ if(!missing.length){message.textContent='✅ Du har alle ingredienserne.';return;}
+ const key='clara_indkoeb_v1';
+ let list;
+ try {list=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(list))throw Error('format');}
+ catch(e){message.textContent='Kunne ikke læse indkøbslisten.';return;}
+ let added=0;
+ missing.forEach(name=>{
+  if(!list.some(x=>x&&typeof x.name==='string'&&x.name.trim().toLocaleLowerCase('da')===name.toLocaleLowerCase('da'))){
+   list.push({id:String(Date.now())+'-'+Math.random().toString(36).slice(2),name,done:false});added++;
+  }
+ });
+ try{localStorage.setItem(key,JSON.stringify(list));message.textContent=added?'✅ '+added+' ingredienser tilføjet til indkøbslisten.':'✅ Ingredienserne står allerede på indkøbslisten.';}
+ catch(e){message.textContent='Kunne ikke gemme indkøbslisten.';}
+}
+
+
+</script>
+</body>
+</html>
