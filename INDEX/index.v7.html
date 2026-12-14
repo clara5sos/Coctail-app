@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Claras Cocktail App</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f0ff;
+    color: #30264a;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 45px 20px 20px;
+}
+
+h1 {
+    color: #7735ed;
+    font-size: clamp(26px, 6vw, 36px);
+    margin: 0 0 12px;
+}
+
+.subtitle {
+    color: #716585;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+main {
+    width: 100%;
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 15px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: white;
+    border-radius: 22px;
+    padding: 35px 20px;
+
+    text-align: center;
+    text-decoration: none;
+    color: #30264a;
+
+    box-shadow: 0 5px 18px rgba(80,40,130,0.08);
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(80,40,130,0.15);
+}
+
+.card:focus-visible {
+    outline: 3px solid #7735ed;
+    outline-offset: 4px;
+}
+
+.icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.card h2 {
+    color: #7735ed;
+    font-size: 24px;
+    margin: 10px 0;
+}
+
+.card p {
+    color: #716585;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.button {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+
+    background: #7735ed;
+    color: white;
+
+    padding: 15px 20px;
+    border-radius: 14px;
+
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #887b9b;
+    font-size: 13px;
+}
+
+/* MOBIL */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 35px 18px 15px;
+    }
+
+    main {
+        padding: 15px 18px;
+        margin-top: 10px;
+    }
+
+    .menu {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .card {
+        padding: 30px 22px;
+        border-radius: 20px;
+    }
+
+    .icon {
+        font-size: 48px;
+    }
+
+    .card h2 {
+        font-size: 23px;
+    }
+
+    .button {
+        max-width: none;
+        padding: 16px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🍹 Claras Cocktail App</h1>
+
+<p class="subtitle">
+Din personlige cocktailbar
+</p>
+
+</header>
+
+<main>
+
+<div class="menu">
+
+<a class="card" href="cocktails_v14_1.html">
+
+<div class="icon">🍹</div>
+
+<h2>Cocktails</h2>
+
+<p>
+Find dine favoritcocktails, udforsk opskrifter
+og se hvilke drinks du kan lave.
+</p>
+
+<span class="button">
+Se cocktails
+</span>
+
+</a>
+
+<a class="card" href="Lager_v4_2.html">
+
+<div class="icon">📦</div>
+
+<h2>Mit lager</h2>
+
+<p>
+Hold styr på din alkohol, mixere,
+sirupper og cocktailingredienser.
+</p>
+
+<span class="button">
+Åbn lager
+</span>
+
+</a>
+
+<a class="card" href="indkoeb_v10_1.html">
+
+<div class="icon">🛒</div>
+
+<h2>Indkøbsliste</h2>
+
+<p>
+Hold styr på dine indkøb, tilføj varer
+og markér dem som købt.
+</p>
+
+<span class="button">
+Åbn indkøbsliste
+</span>
+
+</a>
+
+</div>
+
+</main>
+
+<footer>
+Claras Cocktail App 💜
+</footer>
+
+</body>
+</html>
