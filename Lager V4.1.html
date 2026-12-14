@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="da">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Claras Cocktail App v4</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f6f1ff;
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+
+h1{
+    color:#7c3aed;
+}
+
+.menu{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:20px;
+}
+
+.menu a{
+    text-decoration:none;
+    font-weight:bold;
+    color:#7c3aed;
+    margin-right:20px;
+    font-size:18px;
+}
+
+.menu .aktiv{
+    background:#7c3aed;
+    color:white;
+    padding:8px 12px;
+    border-radius:8px;
+}
+
+#soegning{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    margin-bottom:20px;
+    box-sizing:border-box;
+}
+
+details{
+    background:white;
+    border-radius:12px;
+    margin-bottom:15px;
+    padding:15px;
+}
+
+summary{
+    cursor:pointer;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.undergruppe{
+    background:#eef6f4;
+    border-radius:10px;
+    padding:12px;
+    margin-top:10px;
+}
+
+label{
+    display:block;
+    margin:6px 0;
+}
+
+/* ==================================
+   MOBILVENLIG LAGERSIDE
+================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+
+    body {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 26px;
+        text-align: center;
+        line-height: 1.3;
+    }
+
+    /* Navigation */
+
+    .menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .menu a,
+    .menu .aktiv {
+        display: inline-block;
+        margin: 0;
+        padding: 12px 15px;
+        font-size: 15px;
+        border-radius: 10px;
+    }
+
+    /* Søgning */
+
+    #soegning {
+        width: 100%;
+        font-size: 16px;
+        padding: 14px;
+    }
+
+    /* Lagerkategorier */
+
+    details {
+        width: 100%;
+        padding: 15px;
+        margin-bottom: 12px;
+    }
+
+    summary {
+        font-size: 18px;
+        line-height: 1.5;
+        padding: 5px 0;
+    }
+
+    /* Undergrupper */
+
+    .undergruppe {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .undergruppe strong {
+        display: block;
+        margin-bottom: 10px;
+        font-size: 17px;
+    }
+
+    /* Ingredienser */
+
+    label {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 8px 0;
+        font-size: 15px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        margin-top: 2px;
+        accent-color: #7c3aed;
+    }
+}
+
+@media (max-width: 380px) {
+
+    body {
+        padding: 10px;
+    }
+
+    details {
+        padding: 12px;
+    }
+
+    summary {
+        font-size: 17px;
+    }
+}
+
+
+.praefPanel{background:white;border-radius:12px;padding:15px;margin-bottom:15px}
+.praefPanel>summary{cursor:pointer;color:#5b21b6;font-size:19px;font-weight:bold}
+.praefPanel small{font-size:12px;color:#65577a;font-weight:normal}
+.praefBody{padding-top:12px}.praefBody .hint{font-size:14px;color:#65577a;line-height:1.5}
+.profilvalg{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}.profilBtn{background:#f1e8ff;border:2px solid #dfd0f8;color:#4c1d95;padding:12px 16px;border-radius:10px;min-height:44px;font:inherit;font-weight:bold;cursor:pointer}
+.profilBtn[aria-pressed="true"]{background:#6d28d9;color:#fff;border-color:#6d28d9}.profilBtn:focus-visible,.praefPanel select:focus-visible{outline:3px solid #a78bfa;outline-offset:2px}
+.soegLabel{display:block;font-weight:bold;margin:14px 0 6px}#praefSoeg{width:100%;padding:13px;font-size:16px;border:1px solid #b9a6d7;border-radius:10px}
+.praefKategori{border:1px solid #e9dff5;border-radius:12px;padding:12px;margin:12px 0}.praefKategori>summary{cursor:pointer;color:#5b21b6;font-weight:bold;padding:6px}
+.praefVare{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,220px);gap:12px;align-items:center;padding:10px 3px;border-bottom:1px solid #f0eaf7}.praefVare:last-child{border-bottom:0}.praefVare span{overflow-wrap:anywhere}.praefVare select{width:100%;padding:10px;min-height:44px;border:1px solid #c5b5d9;border-radius:9px;background:#fff;font:inherit}
+.praefBegge{display:flex;flex-wrap:wrap;gap:7px}.praefBegge span{background:#f2ebff;border-radius:9px;padding:8px;font-size:13px}
+@media(max-width:600px){.praefVare{grid-template-columns:1fr;gap:6px}.profilBtn{flex:1 1 125px}}
+</style>
+
+</head>
+
+<body>
+
+<h1>🍹 Claras Cocktail App</h1>
+
+<div class="menu">
+    <a href="index.html">🏠 Forside</a>
+<span class="aktiv">📦 Lager</span>
+<a href="cocktails_v14_1.html">🍹 Cocktails</a>
+<a href="indkoeb_v10_1.html">🛒 Indkøb</a>
+</div>
+
+<input
+id="soegning"
+type="text"
+placeholder="Søg i lager..."
+>
+<details open>
+<summary>🍾 Spiritus</summary>
+
+<div class="undergruppe">
+<strong>Gin</strong>
+
+<label><input type="checkbox"> Ginton Gin</label>
+<label><input type="checkbox"> Tanqueray Gin</label>
+<label><input type="checkbox"> Gordon's Tropical Passionfruit</label>
+<label><input type="checkbox"> June by G'Vine Peach Gin</label>
+<label><input type="checkbox"> June by G'Vine Pear Gin</label>
+<label><input type="checkbox"> Needle Blackforest Gin</label>
+<label><input type="checkbox"> Finsbury Blood Orange Gin</label>
+<label><input type="checkbox"> Finsbury Wild Strawberry Gin</label>
+<label><input type="checkbox"> Snowglobe Gin Liqueur Orange & Gingerbread</label>
+
+</div>
+
+<div class="undergruppe">
+<strong>Vodka</strong>
+
+<label><input type="checkbox"> Smirnoff Vodka</label>
+<label><input type="checkbox"> Stolichnaya Stoli Citros</label>
+<label><input type="checkbox"> Cuba Pure Vodka</label>
+
+</div>
+
+<div class="undergruppe">
+<strong>Rom</strong>
+
+<label><input type="checkbox"> Captain Morgan Spiced Gold</label>
+<label><input type="checkbox"> Captain Morgan White Rum</label>
+
+</div>
+
+<div class="undergruppe">
+<strong>Tequila</strong>
+
+<label><input type="checkbox"> Sierra Tequila</label>
+
+</div>
+
+<div class="undergruppe">
+<strong>Whisky</strong>
+
+</div>
+<div class="undergruppe">
+<strong>Cognac</strong>
+<label><input type="checkbox"> Cognac</label>
+</div>
+</details>
+
+<details>
+<summary>🍸 Likører</summary>
+
+<label><input type="checkbox"> Licor 43</label>
+<label><input type="checkbox"> Cointreau</label>
+<label><input type="checkbox"> Cointreau Triple Sec Likør</label>
+<label><input type="checkbox"> Villa Massa Amaretto</label>
+<label><input type="checkbox"> Villa Massa Limoncello Likør</label>
+<label><input type="checkbox"> Baileys</label>
+<label><input type="checkbox"> Sheridan's Coffee Layered Liqueur</label>
+
+<label><input type="checkbox"> Kahlúa</label>
+<label><input type="checkbox"> Hindbærlikør</label>
+</details>
+
+<details>
+<summary>🍊 Aperitif</summary>
+
+<label><input type="checkbox"> Aperol</label>
+<label><input type="checkbox"> Aper@it</label>
+
+</details>
+
+<details>
+<summary>🥃 Shots</summary>
+
+<label><input type="checkbox"> Pure Lakrids</label>
+
+</details>
+
+<details>
+<summary>🥂 Vin & Bobler</summary>
+
+<label><input type="checkbox"> Cinzano Prosecco</label>
+<label><input type="checkbox"> Laurent-Perrier Champagne</label>
+<label><input type="checkbox"> Laurent-Perrier, La Cuvée Brut Champagne</label>
+<label><input type="checkbox"> Diamond Hill Moscato</label>
+
+<label><input type="checkbox"> Kirsebærvin</label>
+</details>
+
+<details>
+<summary>🥤 Sodavand & Tonic</summary>
+
+<label><input type="checkbox"> Sprite</label>
+<label><input type="checkbox"> Cola</label>
+<label><input type="checkbox"> Lemon Sodavand</label>
+<label><input type="checkbox"> Danskvand</label>
+<label><input type="checkbox"> Ginger Beer</label>
+<label><input type="checkbox"> Ginger Ale</label>
+<label><input type="checkbox"> Birdcage Rhubarb Tonic Zero Sugar</label>
+<label><input type="checkbox"> Pink Grapefrugt Sodavand</label>
+
+<label><input type="checkbox"> Tonic</label>
+</details>
+
+<details>
+<summary>🧃 Juice & Citrus</summary>
+
+<label><input type="checkbox"> Ananasjuice</label>
+<label><input type="checkbox"> Friskpresset Appelsinsaft</label>
+<label><input type="checkbox"> Friskpresset Citronsaft</label>
+<label><input type="checkbox"> Friskpresset Limesaft</label>
+
+<label><input type="checkbox"> Appelsinjuice</label>
+<label><input type="checkbox"> Æblejuice</label>
+<label><input type="checkbox"> Grapefrugtjuice</label>
+<label><input type="checkbox"> Tranebærjuice</label>
+<label><input type="checkbox"> Hyldeblomstsaft</label>
+<label><input type="checkbox"> Koncentreret rabarbersaft</label>
+</details>
+
+<details>
+<summary>🍓 Mixere & Sirupper</summary>
+
+<label><input type="checkbox"> Barmix Sirup Sugar Cane</label>
+<label><input type="checkbox"> Barmix Sirup Grenadine</label>
+<label><input type="checkbox"> Shake-It Mixer Mango</label>
+<label><input type="checkbox"> Shake-It Mixer Lime</label>
+<label><input type="checkbox"> Shake-It Mixer Grenadine</label>
+<label><input type="checkbox"> Shake-It Mixer Passion Fruit</label>
+<label><input type="checkbox"> Shake-It Mixer Pineapple</label>
+<label><input type="checkbox"> Shake-It Mixer Strawberry</label>
+<label><input type="checkbox"> Shake-It Mixer Sugar Cane</label>
+<label><input type="checkbox"> Shake-It Mixer Blue Curacao</label>
+
+<label><input type="checkbox"> Hyldeblomstsirup</label>
+<label><input type="checkbox"> Hindbærsirup</label>
+<label><input type="checkbox"> Vaniljesirup</label>
+</details>
+
+<details>
+<summary>🌿 Friske ingredienser</summary>
+
+<label><input type="checkbox"> Basilikumblade</label>
+<label><input type="checkbox"> Mynteblade</label>
+<label><input type="checkbox"> Timian</label>
+<label><input type="checkbox"> Lime</label>
+<label><input type="checkbox"> Jordbær</label>
+<label><input type="checkbox"> Passionfrugt</label>
+
+<label><input type="checkbox"> Frisk ingefær</label>
+<label><input type="checkbox"> Citron</label>
+<label><input type="checkbox"> Blodappelsin</label>
+<label><input type="checkbox"> Grapefrugt</label>
+<label><input type="checkbox"> Granatæble</label>
+<label><input type="checkbox"> Æble</label>
+</details>
+
+<details>
+<summary>🥄 Cocktailtilbehør</summary>
+
+<label><input type="checkbox"> Honningvand</label>
+<label><input type="checkbox"> Kokoscreme</label>
+<label><input type="checkbox"> Kokosmælk</label>
+<label><input type="checkbox"> Coco Lopez</label>
+<label><input type="checkbox"> Sukker</label>
+<label><input type="checkbox"> Rørsukker</label>
+<label><input type="checkbox"> Kanel</label>
+<label><input type="checkbox"> Angostura Aromatic Bitter</label>
+
+<label><input type="checkbox"> Fløde</label>
+<label><input type="checkbox"> Flødeskum</label>
+
+<label><input type="checkbox"> Instantkaffe</label>
+<label><input type="checkbox"> Kaffe</label>
+<label><input type="checkbox"> Mælk</label>
+<label><input type="checkbox"> Vaniljesukker</label>
+<label><input type="checkbox"> Kanelstænger</label>
+<label><input type="checkbox"> Brun farin</label>
+</details>
+
+<details class="praefPanel" id="praefPanel">
+<summary>❤️ Ingredienspræferencer <small>(tryk for at åbne)</small></summary>
+<div class="praefBody">
+<p class="hint">Vurderingerne er personlige. Lageret og indkøbslisten er fortsat fælles.</p>
+<div class="profilvalg" role="group" aria-label="Vælg profil">
+<button type="button" class="profilBtn" data-mode="clara">💜 Clara</button>
+<button type="button" class="profilBtn" data-mode="mor">🌸 Mor</button>
+<button type="button" class="profilBtn" data-mode="begge">👥 Begge</button>
+</div>
+<p id="profilInfo" class="hint"></p>
+<label for="praefSoeg" class="soegLabel">Søg efter ingrediens</label>
+<input type="search" id="praefSoeg" placeholder="Fx appelsinjuice eller gin" autocomplete="off">
+<div id="praefListe"></div>
+<p id="praefStatus" class="hint" role="status"></p>
+</div>
+</details>
+<script>
+
+// GEM CHECKBOXE
+
+const checkboxes =
+document.querySelectorAll(
+'input[type="checkbox"]'
+);
+
+checkboxes.forEach((checkbox,index)=>{
+
+const label =
+checkbox.parentElement
+.textContent
+.trim();
+
+const key =
+"lager_" + label;
+
+if(
+localStorage.getItem(key)
+=== "true"
+){
+checkbox.checked = true;
+}
+
+checkbox.addEventListener(
+"change",
+function(){
+
+localStorage.setItem(
+key,
+this.checked
+);
+
+}
+);
+
+});
+
+// GEM FOLD-UD KATEGORIER
+
+const detailsListe = document.querySelectorAll("details");
+
+detailsListe.forEach((item,index)=>{
+
+const key = "details_"+index;
+
+const gemt = localStorage.getItem(key);
+
+if(gemt==="lukket"){
+item.removeAttribute("open");
+}
+
+if(gemt==="aaben"){
+item.setAttribute("open","open");
+}
+
+item.addEventListener("toggle",()=>{
+
+if(item.open){
+localStorage.setItem(key,"aaben");
+}
+else{
+localStorage.setItem(key,"lukket");
+}
+
+});
+
+});
+
+// SØGNING
+
+document
+.getElementById("soegning")
+.addEventListener("input",function(){
+
+const tekst = this.value.toLowerCase();
+
+document.querySelectorAll("label").forEach(label=>{
+
+const navn = label.textContent.toLowerCase();
+
+if(navn.includes(tekst)){
+label.style.display="block";
+}
+else{
+label.style.display="none";
+}
+
+});
+
+});
+
+
+// Personlige ingredienspræferencer. Ændrer ikke lagerets flueben.
+const PRAEF_KATEGORIER={"Spiritus · Gin": ["Ginton Gin", "Tanqueray Gin", "Gordon's Tropical Passionfruit", "June by G'Vine Peach Gin", "June by G'Vine Pear Gin", "Needle Blackforest Gin", "Finsbury Blood Orange Gin", "Finsbury Wild Strawberry Gin", "Snowglobe Gin Liqueur Orange & Gingerbread", "Finsbury London Dry Gin", "Gin", "Hendrick's Flora Adora Gin", "Hendrick's Gin", "Hendrick's Oasium Gin", "Silent Pool Gin"], "Spiritus · Vodka": ["Smirnoff Vodka", "Stolichnaya Stoli Citros", "Cuba Pure Vodka", "SKYY Vodka"], "Spiritus · Rom": ["Captain Morgan Spiced Gold", "Captain Morgan White Rum", "Cucullo Platino Hvid Rom", "Cucullo Reserva 12 Rom", "Hvid Rom", "Mount Gay Eclipse Rom", "Ron Matusalem Gran Reserva Solera 15 Rom"], "Spiritus · Tequila": ["Sierra Tequila", "Tequila"], "Spiritus · Whisky": [], "🍸 Likører": ["Licor 43", "Cointreau", "Cointreau Triple Sec Likør", "Villa Massa Amaretto", "Villa Massa Limoncello Likør", "Baileys", "Sheridan's Coffee Layered Liqueur", "Kahlúa", "Hindbærlikør"], "🍊 Aperitif": ["Aperol", "Aper@it"], "🥃 Shots": ["Pure Lakrids"], "🥂 Vin & Bobler": ["Cinzano Prosecco", "Laurent-Perrier Champagne", "Laurent-Perrier, La Cuvée Brut Champagne", "Diamond Hill Moscato", "Prosecco", "Kirsebærvin"], "🥤 Sodavand & Tonic": ["Sprite", "Cola", "Lemon Sodavand", "Danskvand", "Ginger Beer", "Ginger Ale", "Birdcage Rhubarb Tonic Zero Sugar", "Pink Grapefrugt Sodavand", "Tonic"], "🧃 Juice & Citrus": ["Ananasjuice", "Friskpresset Appelsinsaft", "Friskpresset Citronsaft", "Friskpresset Limesaft", "Appelsinjuice", "Koncentreret Hindbærsaft", "Æblejuice", "Grapefrugtjuice", "Tranebærjuice", "Hyldeblomstsaft", "Koncentreret rabarbersaft"], "🍓 Mixere & Sirupper": ["Barmix Sirup Sugar Cane", "Barmix Sirup Grenadine", "Shake-It Mixer Mango", "Shake-It Mixer Lime", "Shake-It Mixer Grenadine", "Shake-It Mixer Passion Fruit", "Shake-It Mixer Pineapple", "Shake-It Mixer Strawberry", "Shake-It Mixer Sugar Cane", "Shake-It Mixer Blue Curacao", "Rhubarb Mixer", "Sugar Cane Mixer", "Hyldeblomstsirup", "Hindbærsirup", "Vaniljesirup"], "🌿 Friske ingredienser": ["Basilikumblade", "Mynteblade", "Timian", "Lime", "Jordbær", "Passionfrugt", "Ferskenpuré", "Frossen Ananas", "Frisk ingefær", "Citron", "Blodappelsin", "Grapefrugt", "Granatæble", "Æble"], "🥄 Cocktailtilbehør": ["Honningvand", "Kokoscreme", "Kokosmælk", "Coco Lopez", "Sukker", "Rørsukker", "Kanel", "Angostura Aromatic Bitter", "Fløde", "Flødeskum", "Vingummibamser", "Instantkaffe", "Kaffe", "Mælk", "Vaniljesukker", "Kanelstænger", "Brun farin"], "Andre opskriftsingredienser": ["Grenadine"], "Spiritus · Cognac": ["Cognac"]};
+const PRAEF_VALG=[['','Ikke vurderet'],['elsker','❤️ Elsker'],['kanLide','👍 Kan lide'],['neutral','😐 Neutral'],['kanIkkeLide','👎 Kan ikke lide'],['allergi','🚫 Allergi / må ikke bruges']];
+const PROFILVALG_KEY='clara_valgte_profiler_v1';
+function aktiveProfiler(){try{const a=JSON.parse(localStorage.getItem(PROFILVALG_KEY)||'["clara"]');if(Array.isArray(a)){const valid=[...new Set(a.filter(x=>x==='clara'||x==='mor'))];if(valid.length)return valid;}}catch(e){}return ['clara'];}
+function praefKey(profil){return 'ingredienspraef_v1_'+profil;}
+function hentPraeferencer(profil){try{const data=JSON.parse(localStorage.getItem(praefKey(profil))||'{}');return data&&typeof data==='object'&&!Array.isArray(data)?data:{};}catch(e){return {};}}
+function visVurdering(v){return (PRAEF_VALG.find(x=>x[0]===v)||PRAEF_VALG[0])[1];}
+function gemPraeference(profil,name,value){const data=hentPraeferencer(profil);if(value)data[name]=value;else delete data[name];try{localStorage.setItem(praefKey(profil),JSON.stringify(data));document.getElementById('praefStatus').textContent='✅ Vurderingen er gemt.';}catch(e){document.getElementById('praefStatus').textContent='Kunne ikke gemme vurderingen.';}}
+function skiftProfil(mode){localStorage.setItem(PROFILVALG_KEY,JSON.stringify(mode==='begge'?['clara','mor']:[mode]));visPraeferencer();}
+function visPraeferencer(){
+ const selected=aktiveProfiler(),both=selected.length===2,mode=both?'begge':selected[0];
+ document.querySelectorAll('.profilBtn').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.mode===mode)));
+ document.getElementById('profilInfo').textContent=both?'Begge vurderinger vises. Vælg én profil for at redigere.':(mode==='clara'?'Claras':'Mors')+' ingrediensvurderinger.';
+ const search=document.getElementById('praefSoeg').value.trim().toLocaleLowerCase('da');
+ const list=document.getElementById('praefListe');list.replaceChildren();
+ const data=Object.fromEntries(selected.map(x=>[x,hentPraeferencer(x)]));let count=0;
+ for(const [category,names] of Object.entries(PRAEF_KATEGORIER)){
+  const matches=names.filter(n=>n.toLocaleLowerCase('da').includes(search));if(!matches.length)continue;
+  const box=document.createElement('details');box.className='praefKategori';box.open=!!search;
+  const summary=document.createElement('summary');summary.textContent=category+' ('+matches.length+')';box.append(summary);
+  for(const name of matches){count++;const row=document.createElement('div');row.className='praefVare';const label=document.createElement('span');label.textContent=name;row.append(label);
+   if(both){const info=document.createElement('div');info.className='praefBegge';for(const profil of selected){const chip=document.createElement('span');chip.textContent=(profil==='clara'?'Clara: ':'Mor: ')+visVurdering(data[profil][name]||'');info.append(chip);}row.append(info);}
+   else{const select=document.createElement('select');select.setAttribute('aria-label','Vurder '+name);for(const [value,text] of PRAEF_VALG){const opt=document.createElement('option');opt.value=value;opt.textContent=text;select.append(opt);}select.value=data[mode][name]||'';select.addEventListener('change',()=>gemPraeference(mode,name,select.value));row.append(select);}
+   box.append(row);
+  }list.append(box);
+ }
+ document.getElementById('praefStatus').textContent=count+' ingredienser vises.';
+}
+document.querySelectorAll('.profilBtn').forEach(btn=>btn.addEventListener('click',()=>skiftProfil(btn.dataset.mode)));
+document.getElementById('praefSoeg').addEventListener('input',visPraeferencer);
+visPraeferencer();
+</script>
+
+</body>
+</html>
